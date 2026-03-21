@@ -1,0 +1,27 @@
+{
+  "name": "ProfeHub · SEDUC-SP",
+  "short_name": "ProfeHub",
+  "description": "Centralize todas as plataformas educacionais da rede estadual de São Paulo",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f0f4f8",
+  "theme_color": "#003366",
+  "orientation": "portrait-primary",
+  "lang": "pt-BR",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "screenshots": [
+    { "src": "screenshot-mobile.png", "sizes": "390x844", "type": "image/png", "form_factor": "narrow" }
+  ],
+  "shortcuts": [
+    { "name": "Sala do Futuro",  "url": "/?open=sala-futuro",  "description": "Abrir Sala do Futuro" },
+    { "name": "Tarefas CMSP",   "url": "/?open=tarefas-cmsp", "description": "Ver tarefas dos alunos" },
+    { "name": "SED",             "url": "/?open=sed",          "description": "Acessar SED" },
+    { "name": "Prof. Presente",  "url": "/?open=prof-presente","description": "Registrar ponto" }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false
+}
