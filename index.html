@@ -15,7 +15,7 @@
 <style>
 :root{
   --bg:#0f172a;--bg2:#1e293b;--bg3:#263347;
-  --border:rgba(255,255,255,.07);--border2:rgba(255,255,255,.13);
+  --border:rgba(255,255,255,.07);--border2:rgba(255,255,255,.14);
   --text:#f1f5f9;--text2:#94a3b8;--text3:#475569;
   --font:'Plus Jakarta Sans',sans-serif;--mono:'JetBrains Mono',monospace;
   --r:13px;--r-lg:18px;--r-xl:26px;
@@ -29,12 +29,16 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
 .page{display:none;min-height:100vh;flex-direction:column;}
 .page.active{display:flex;}
-/* LOGIN */
+
+/* ── LOGIN ── */
 #page-login{align-items:center;justify-content:center;background:var(--bg);position:relative;overflow:hidden;}
-.l-bg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 15% 90%,rgba(99,102,241,.2) 0%,transparent 55%),radial-gradient(ellipse 50% 70% at 85% 5%,rgba(20,184,166,.15) 0%,transparent 55%);}
+.l-bg{position:absolute;inset:0;background:
+  radial-gradient(ellipse 70% 60% at 15% 90%,rgba(99,102,241,.22) 0%,transparent 55%),
+  radial-gradient(ellipse 50% 70% at 85% 5%,rgba(20,184,166,.15) 0%,transparent 55%),
+  radial-gradient(ellipse 40% 40% at 50% 50%,rgba(249,115,22,.06) 0%,transparent 60%);}
 .l-dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.055) 1px,transparent 1px);background-size:30px 30px;}
 .l-card{position:relative;z-index:2;width:100%;max-width:390px;margin:20px;animation:fadeUp .5s cubic-bezier(.16,1,.3,1) both;}
 .l-brand{text-align:center;margin-bottom:28px;}
@@ -56,7 +60,27 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
 .btn-login:disabled{opacity:.6;cursor:not-allowed;transform:none;}
 .spin{width:17px;height:17px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:none;}
 .l-foot{text-align:center;margin-top:18px;font-size:10px;color:var(--text3);line-height:1.7;}
-/* HEADER */
+
+/* ── IMPORT MODAL (leitura de turmas) ── */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:500;backdrop-filter:blur(6px);align-items:center;justify-content:center;}
+.modal-bg.show{display:flex;}
+.modal-box{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r-xl);padding:28px 24px;width:100%;max-width:420px;margin:20px;box-shadow:var(--sh-lg);animation:fadeUp .35s ease both;}
+.modal-box h2{font-size:17px;font-weight:900;margin-bottom:6px;letter-spacing:-.3px;}
+.modal-box p{font-size:12px;color:var(--text2);line-height:1.6;margin-bottom:16px;}
+.import-step{display:flex;gap:12px;padding:12px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:var(--r);margin-bottom:8px;align-items:flex-start;}
+.import-step .snum{width:24px;height:24px;border-radius:6px;background:linear-gradient(135deg,#6366f1,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#fff;flex-shrink:0;font-family:var(--mono);}
+.import-step .stxt{font-size:12px;color:var(--text2);line-height:1.55;}
+.import-step .stxt strong{color:var(--text);display:block;margin-bottom:2px;}
+.modal-actions{display:flex;gap:8px;margin-top:18px;}
+.btn-modal-ok{flex:1;padding:13px;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;border:none;border-radius:var(--r);font-family:var(--font);font-size:13px;font-weight:800;cursor:pointer;transition:all .2s;}
+.btn-modal-ok:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(99,102,241,.4);}
+.btn-modal-skip{flex:1;padding:13px;background:rgba(255,255,255,.05);color:var(--text2);border:1px solid var(--border);border-radius:var(--r);font-family:var(--font);font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;}
+.btn-modal-skip:hover{background:rgba(255,255,255,.09);}
+.import-paste{width:100%;padding:10px 12px;background:rgba(255,255,255,.04);border:1.5px solid rgba(255,255,255,.07);border-radius:var(--r);font-family:var(--mono);font-size:11px;color:var(--text);outline:none;transition:all .2s;margin-top:12px;resize:vertical;min-height:80px;}
+.import-paste:focus{border-color:#6366f1;}
+.import-paste::placeholder{color:var(--text3);}
+
+/* ── HEADER ── */
 .hdr{background:rgba(15,23,42,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:0 14px;height:58px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;flex-shrink:0;}
 .h-brand{display:flex;align-items:center;gap:9px;}
 .h-logo{width:32px;height:32px;background:linear-gradient(135deg,#6366f1,#8b5cf6);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 3px 10px rgba(99,102,241,.4);}
@@ -68,45 +92,62 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
 .nb{position:absolute;top:-3px;right:-3px;width:14px;height:14px;background:#f97316;border-radius:50%;font-size:8px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid var(--bg);color:#fff;}
 .av{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#fff;cursor:pointer;border:1.5px solid rgba(255,255,255,.13);transition:all .2s;font-family:var(--mono);}
 .av:hover{transform:scale(1.05);}
-/* NAV PILLS */
+
+/* ── NAV PILLS ── */
 .npills{display:flex;gap:3px;padding:9px 14px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--border);background:rgba(15,23,42,.6);flex-shrink:0;}
 .npills::-webkit-scrollbar{display:none;}
 .npill{padding:6px 14px;border-radius:20px;font-size:11px;font-weight:700;color:var(--text2);cursor:pointer;white-space:nowrap;border:1px solid transparent;transition:all .2s;display:flex;align-items:center;gap:5px;}
 .npill:hover{color:var(--text);background:rgba(255,255,255,.06);}
 .npill.active{color:#fff;background:rgba(99,102,241,.18);border-color:rgba(99,102,241,.35);}
-/* MAIN */
+
+/* ── MAIN ── */
 .main{flex:1;overflow-y:auto;padding:14px 13px 85px;max-width:860px;margin:0 auto;width:100%;}
 .tab{display:none;}
 .tab.active{display:block;animation:fadeUp .28s ease both;}
-/* VAULT BANNER */
-.vault-bar{background:linear-gradient(135deg,rgba(20,184,166,.13),rgba(6,182,212,.09));border:1px solid rgba(20,184,166,.22);border-radius:var(--r-lg);padding:12px 14px;display:flex;align-items:center;gap:11px;margin-bottom:14px;cursor:pointer;transition:all .2s;}
-.vault-bar:hover{background:linear-gradient(135deg,rgba(20,184,166,.2),rgba(6,182,212,.13));}
-.vico{width:38px;height:38px;background:linear-gradient(135deg,#14b8a6,#06b6d4);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;box-shadow:0 4px 10px rgba(20,184,166,.3);}
-.vtxt strong{display:block;font-size:12px;font-weight:800;color:#5eead4;}
-.vtxt span{font-size:10px;color:var(--text2);}
-.vstatus{margin-left:auto;padding:3px 9px;border-radius:20px;font-size:9px;font-weight:700;font-family:var(--mono);white-space:nowrap;}
-.vstatus.off{background:rgba(239,68,68,.12);color:#f87171;border:1px solid rgba(239,68,68,.18);}
-.vstatus.on{background:rgba(20,184,166,.12);color:#5eead4;border:1px solid rgba(20,184,166,.18);}
-/* WELCOME */
+
+/* ── WELCOME ── */
 .welcome{border-radius:var(--r-lg);padding:18px;margin-bottom:16px;position:relative;overflow:hidden;background:linear-gradient(135deg,#1e1b4b,#312e81,#1e293b);border:1px solid rgba(99,102,241,.18);}
 .welcome::before{content:'';position:absolute;top:-50px;right:-50px;width:200px;height:200px;background:radial-gradient(circle,rgba(99,102,241,.25),transparent 70%);pointer-events:none;}
 .welcome h2{font-size:17px;font-weight:900;margin-bottom:3px;letter-spacing:-.3px;}
 .welcome p{font-size:11px;color:rgba(255,255,255,.55);line-height:1.55;}
 .w-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px;}
 .wtag{padding:3px 9px;border-radius:20px;font-size:9px;font-weight:700;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);color:rgba(255,255,255,.6);font-family:var(--mono);}
-/* STATS */
+
+/* ── SYNC BANNER ── */
+.sync-bar{background:linear-gradient(135deg,rgba(99,102,241,.13),rgba(139,92,246,.09));border:1px solid rgba(99,102,241,.22);border-radius:var(--r-lg);padding:12px 14px;display:flex;align-items:center;gap:11px;margin-bottom:14px;cursor:pointer;transition:all .2s;}
+.sync-bar:hover{background:linear-gradient(135deg,rgba(99,102,241,.2),rgba(139,92,246,.14));}
+.sync-ico{width:38px;height:38px;background:linear-gradient(135deg,#6366f1,#8b5cf6);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;box-shadow:0 4px 10px rgba(99,102,241,.3);}
+.sync-txt strong{display:block;font-size:12px;font-weight:800;color:#a5b4fc;}
+.sync-txt span{font-size:10px;color:var(--text2);}
+.sync-status{margin-left:auto;padding:3px 9px;border-radius:20px;font-size:9px;font-weight:700;font-family:var(--mono);white-space:nowrap;}
+.sync-status.never{background:rgba(249,115,22,.12);color:#fb923c;border:1px solid rgba(249,115,22,.2);}
+.sync-status.ok{background:rgba(52,211,153,.12);color:#34d399;border:1px solid rgba(52,211,153,.2);}
+
+/* ── VAULT BANNER ── */
+.vault-bar{background:linear-gradient(135deg,rgba(20,184,166,.13),rgba(6,182,212,.09));border:1px solid rgba(20,184,166,.22);border-radius:var(--r-lg);padding:12px 14px;display:flex;align-items:center;gap:11px;margin-bottom:14px;cursor:pointer;transition:all .2s;}
+.vault-bar:hover{background:linear-gradient(135deg,rgba(20,184,166,.2),rgba(6,182,212,.14));}
+.vico{width:38px;height:38px;background:linear-gradient(135deg,#14b8a6,#06b6d4);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;box-shadow:0 4px 10px rgba(20,184,166,.3);}
+.vtxt strong{display:block;font-size:12px;font-weight:800;color:#5eead4;}
+.vtxt span{font-size:10px;color:var(--text2);}
+.vstatus{margin-left:auto;padding:3px 9px;border-radius:20px;font-size:9px;font-weight:700;font-family:var(--mono);white-space:nowrap;}
+.vstatus.off{background:rgba(239,68,68,.12);color:#f87171;border:1px solid rgba(239,68,68,.18);}
+.vstatus.on{background:rgba(20,184,166,.12);color:#5eead4;border:1px solid rgba(20,184,166,.18);}
+
+/* ── STATS ── */
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:18px;}
 .stat{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:13px 9px;text-align:center;transition:all .2s;}
 .stat:hover{transform:translateY(-2px);border-color:var(--border2);}
 .sv{font-size:26px;font-weight:900;line-height:1;margin-bottom:3px;font-family:var(--mono);}
 .sl{font-size:9px;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;font-weight:700;}
-/* SECTION HEADER */
+
+/* ── SEC HEAD ── */
 .sh{display:flex;align-items:center;justify-content:space-between;margin:20px 0 10px;}
 .st{font-size:11px;font-weight:800;display:flex;align-items:center;gap:7px;text-transform:uppercase;letter-spacing:.6px;color:var(--text2);}
 .st::before{content:'';width:3px;height:13px;border-radius:2px;background:currentColor;}
-.sm{font-size:10px;color:var(--text2);cursor:pointer;font-weight:700;transition:color .15s;background:none;border:none;padding:3px 7px;border-radius:6px;}
+.sm{font-size:10px;color:var(--text2);cursor:pointer;font-weight:700;transition:color .15s;background:none;border:none;padding:3px 7px;border-radius:6px;font-family:var(--font);}
 .sm:hover{color:var(--text);background:rgba(255,255,255,.06);}
-/* PLATFORM GRID */
+
+/* ── PLATFORM GRID ── */
 .pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;}
 @media(min-width:400px){.pgrid{grid-template-columns:repeat(3,1fr);}}
 @media(min-width:600px){.pgrid{grid-template-columns:repeat(4,1fr);}}
@@ -123,7 +164,8 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
 .pcred{position:absolute;top:7px;right:7px;z-index:2;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8px;border:1.5px solid var(--bg2);}
 .pcred.ok{background:#22c55e;}
 .pcred.need{background:#f97316;}
-/* TURMAS */
+
+/* ── TURMAS ── */
 .tlist{display:flex;flex-direction:column;gap:7px;}
 .tcard{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r-lg);padding:13px;display:flex;align-items:center;gap:11px;cursor:pointer;transition:all .2s;}
 .tcard:hover{border-color:var(--border2);transform:translateX(4px);}
@@ -134,7 +176,8 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
 .tchips{display:flex;gap:3px;flex-wrap:wrap;margin-top:5px;}
 .chip{padding:2px 7px;border-radius:5px;font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;font-family:var(--mono);}
 .tarr{color:var(--text3);font-size:17px;flex-shrink:0;}
-/* CALENDAR */
+
+/* ── CALENDAR ── */
 .cal-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px;}
 .cal-nav{display:flex;align-items:center;gap:7px;}
 .cal-nav button{width:28px;height:28px;background:var(--bg2);border:1px solid var(--border);border-radius:7px;color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:12px;transition:all .15s;}
@@ -156,16 +199,17 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
 .evtitle{font-size:12px;font-weight:700;margin-bottom:2px;}
 .evdesc{font-size:10px;color:var(--text2);line-height:1.45;}
 .evtag{display:inline-block;margin-top:5px;padding:2px 7px;border-radius:4px;font-size:8px;font-weight:700;font-family:var(--mono);text-transform:uppercase;letter-spacing:.4px;}
-/* PLANO DE AULA */
+
+/* ── PLANO ── */
 .pb{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r-xl);padding:18px;}
 .pb h3{font-size:14px;font-weight:900;margin-bottom:3px;}
 .pb p{font-size:11px;color:var(--text2);margin-bottom:18px;line-height:1.55;}
 .fgrid{display:grid;gap:10px;}
 @media(min-width:460px){.fgrid{grid-template-columns:1fr 1fr;}}
 .ff label{display:block;font-size:9px;font-weight:700;color:var(--text2);margin-bottom:5px;text-transform:uppercase;letter-spacing:.7px;}
-.ff select,.ff input[type=text]{width:100%;padding:10px 12px;background:rgba(255,255,255,.04);border:1.5px solid rgba(255,255,255,.07);border-radius:var(--r);font-family:var(--font);font-size:12px;color:var(--text);outline:none;transition:all .2s;-webkit-appearance:none;appearance:none;}
+.ff select,.ff input[type=text]{width:100%;padding:10px 12px;background:rgba(255,255,255,.04);border:1.5px solid rgba(255,255,255,.07);border-radius:var(--r);font-family:var(--font);font-size:12px;color:var(--text);outline:none;transition:all .2s;-webkit-appearance:none;}
 .ff select:focus,.ff input[type=text]:focus{border-color:#6366f1;background:rgba(99,102,241,.07);}
-.ff select option{background:#1e293b;color:var(--text);}
+.ff select option{background:#1e293b;}
 .ff.full{grid-column:1/-1;}
 .btn-gen{width:100%;padding:13px;background:linear-gradient(135deg,#f97316,#fb923c);color:#fff;border:none;border-radius:var(--r);font-family:var(--font);font-size:13px;font-weight:900;cursor:pointer;transition:all .2s;margin-top:7px;display:flex;align-items:center;justify-content:center;gap:7px;}
 .btn-gen:hover{transform:translateY(-2px);box-shadow:0 7px 20px rgba(249,115,22,.4);}
@@ -196,30 +240,33 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
 .gd{width:7px;height:7px;border-radius:50%;background:#f97316;animation:pulse .8s ease-in-out infinite;}
 .gd:nth-child(2){animation-delay:.14s;}
 .gd:nth-child(3){animation-delay:.28s;}
-/* OVERLAY */
+
+/* ── OVERLAY & SHEETS ── */
 .ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:200;backdrop-filter:blur(4px);}
 .ov.show{display:block;}
-/* SHEET */
 .sheet{position:fixed;bottom:0;left:0;right:0;background:var(--bg2);border-radius:22px 22px 0 0;border-top:1px solid var(--border);z-index:300;padding:18px 15px max(22px,env(safe-area-inset-bottom));max-height:88vh;overflow-y:auto;transform:translateY(100%);transition:transform .3s cubic-bezier(.16,1,.3,1);}
 .sheet.open{transform:translateY(0);}
 .shdl{width:34px;height:4px;background:var(--bg3);border-radius:2px;margin:0 auto 18px;}
 .shtitle{font-size:16px;font-weight:900;margin-bottom:3px;letter-spacing:-.3px;}
 .shsub{font-size:11px;color:var(--text2);margin-bottom:16px;}
-/* VAULT FIELDS */
+
+/* Vault */
 .vrow{display:flex;align-items:center;gap:9px;padding:9px 11px;background:rgba(255,255,255,.025);border:1px solid var(--border);border-radius:var(--r);margin-bottom:6px;}
 .vpname{font-size:11px;font-weight:800;flex:1;}
 .vinp{padding:6px 9px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.09);border-radius:7px;font-family:var(--mono);font-size:10px;color:var(--text);outline:none;transition:all .15s;}
 .vinp:focus{border-color:#14b8a6;box-shadow:0 0 0 2px rgba(20,184,166,.1);}
 .btn-vsave{width:100%;padding:12px;background:linear-gradient(135deg,#14b8a6,#06b6d4);color:#fff;border:none;border-radius:var(--r);font-family:var(--font);font-size:13px;font-weight:900;cursor:pointer;transition:all .2s;margin-top:10px;}
 .btn-vsave:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(20,184,166,.35);}
-/* NOTIF */
+
+/* Notif */
 .nitem{background:rgba(255,255,255,.025);border:1px solid var(--border);border-radius:var(--r);padding:11px;margin-bottom:6px;}
 .nhd{display:flex;align-items:center;gap:7px;margin-bottom:3px;}
 .ndot{width:7px;height:7px;border-radius:50%;background:#f97316;flex-shrink:0;}
 .ntitle{font-size:11px;font-weight:700;}
 .nbody{font-size:10px;color:var(--text2);line-height:1.5;}
 .ntime{font-size:9px;color:var(--text3);margin-top:3px;font-family:var(--mono);}
-/* USER SHEET */
+
+/* User */
 .uinfo{display:flex;align-items:center;gap:11px;padding-bottom:13px;margin-bottom:11px;border-bottom:1px solid var(--border);}
 .uav{width:50px;height:50px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:900;color:#fff;font-family:var(--mono);flex-shrink:0;}
 .uname{font-size:15px;font-weight:900;}
@@ -228,13 +275,15 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
 .mitem:hover{background:rgba(255,255,255,.055);}
 .mitem .mi{font-size:17px;}
 .mitem.red{color:#f87171;}
-/* TURMA SHEET */
+
+/* Turma sheet */
 .tplats{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px;}
 .tpbtn{padding:5px 11px;border-radius:7px;font-size:10px;font-weight:800;cursor:pointer;transition:all .15s;border:1px solid;background:rgba(255,255,255,.04);}
 .tpbtn:hover{transform:scale(1.04);}
 .arow{display:flex;align-items:center;gap:9px;padding:7px 9px;background:rgba(255,255,255,.025);border-radius:7px;font-size:11px;border:1px solid var(--border);margin-bottom:4px;}
 .anum{width:20px;height:20px;border-radius:5px;background:rgba(99,102,241,.1);display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:900;color:#818cf8;flex-shrink:0;font-family:var(--mono);}
-/* TURMA CONFIG */
+
+/* Turmas config */
 .tcfg-row{background:rgba(255,255,255,.025);border:1px solid var(--border);border-radius:var(--r);padding:11px 12px;margin-bottom:6px;}
 .tcfg-head{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
 .tcfg-badge{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#fff;font-family:var(--mono);flex-shrink:0;}
@@ -246,35 +295,42 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
 .tcfg-full{grid-column:1/-1;}
 .btn-add-turma{width:100%;padding:10px;background:rgba(99,102,241,.1);border:1px dashed rgba(99,102,241,.3);border-radius:var(--r);color:#818cf8;font-family:var(--font);font-size:12px;font-weight:700;cursor:pointer;margin-top:6px;transition:all .2s;}
 .btn-add-turma:hover{background:rgba(99,102,241,.18);}
-/* SEARCH */
+
+/* Search */
 .sbar{position:relative;margin-bottom:12px;}
 .sbar input{width:100%;padding:10px 12px 10px 38px;background:var(--bg2);border:1.5px solid var(--border);border-radius:var(--r);font-family:var(--font);font-size:12px;color:var(--text);outline:none;transition:all .2s;}
 .sbar input:focus{border-color:#6366f1;box-shadow:0 0 0 3px rgba(99,102,241,.1);}
 .sbar input::placeholder{color:var(--text3);}
 .sico{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:14px;pointer-events:none;}
-/* BOTTOM NAV */
+
+/* Bottom nav */
 .bnav{position:fixed;bottom:0;left:0;right:0;background:rgba(15,23,42,.96);border-top:1px solid var(--border);backdrop-filter:blur(14px);display:flex;padding:5px 0 max(7px,env(safe-area-inset-bottom));z-index:100;}
 .bni{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0;cursor:pointer;transition:all .2s;}
 .bnico{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;transition:all .2s;}
 .bnlbl{font-size:8px;font-weight:700;color:var(--text3);letter-spacing:.2px;}
 .bni.active .bnico{background:rgba(99,102,241,.13);}
 .bni.active .bnlbl{color:#818cf8;}
-/* TOAST */
+
+/* Nota (popup info antes de abrir plataforma) */
+.nota-box{position:fixed;bottom:max(90px,calc(75px + env(safe-area-inset-bottom)));left:50%;transform:translateX(-50%) scale(.9);z-index:400;background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r-lg);padding:14px 18px;min-width:280px;max-width:340px;box-shadow:var(--sh-lg);opacity:0;transition:all .25s;pointer-events:none;}
+.nota-box.show{opacity:1;transform:translateX(-50%) scale(1);pointer-events:all;}
+.nota-title{font-size:13px;font-weight:800;margin-bottom:5px;display:flex;align-items:center;gap:7px;}
+.nota-body{font-size:11px;color:var(--text2);line-height:1.55;margin-bottom:12px;}
+.nota-actions{display:flex;gap:7px;}
+.nota-ok{flex:1;padding:9px;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;border:none;border-radius:8px;font-family:var(--font);font-size:12px;font-weight:800;cursor:pointer;transition:all .2s;}
+.nota-ok:hover{transform:translateY(-1px);}
+.nota-cancel{padding:9px 14px;background:rgba(255,255,255,.05);color:var(--text2);border:1px solid var(--border);border-radius:8px;font-family:var(--font);font-size:12px;font-weight:700;cursor:pointer;}
+
+/* Toast */
 .toast{position:fixed;bottom:max(88px,calc(68px + env(safe-area-inset-bottom)));left:50%;transform:translateX(-50%) translateY(10px);background:rgba(30,41,59,.98);border:1px solid var(--border2);color:var(--text);padding:9px 18px;border-radius:22px;font-size:12px;font-weight:700;z-index:999;opacity:0;transition:all .28s;pointer-events:none;white-space:nowrap;box-shadow:var(--sh);}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
-/* NOTA MODAL */
-.nota-box{position:fixed;bottom:max(90px,calc(75px + env(safe-area-inset-bottom)));left:50%;transform:translateX(-50%) scale(.9);z-index:400;background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r-lg);padding:14px 18px;min-width:260px;max-width:320px;box-shadow:var(--sh-lg);opacity:0;transition:all .25s;pointer-events:none;}
-.nota-box.show{opacity:1;transform:translateX(-50%) scale(1);pointer-events:all;}
-.nota-box .nota-title{font-size:12px;font-weight:800;margin-bottom:4px;display:flex;align-items:center;gap:7px;}
-.nota-box .nota-body{font-size:11px;color:var(--text2);line-height:1.55;margin-bottom:10px;}
-.nota-box .nota-btn{padding:6px 14px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;border:none;font-family:var(--font);}
-.nota-ok{background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;}
-.nota-link{background:rgba(99,102,241,.1);color:#a5b4fc;border:1px solid rgba(99,102,241,.2)!important;}
 </style>
 </head>
 <body>
 
-<!-- ════ LOGIN ════ -->
+<!-- ══════════════════════════════════════════
+     LOGIN
+══════════════════════════════════════════ -->
 <div id="page-login" class="page active">
   <div class="l-bg"></div>
   <div class="l-dots"></div>
@@ -302,11 +358,60 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
         <div class="spin" id="bls"></div>
       </button>
     </div>
-    <div class="l-foot">🔒 Credenciais salvas apenas neste aparelho.<br>Cada plataforma é aberta com seu e-mail pré-preenchido.</div>
+    <div class="l-foot">🔒 Credenciais salvas apenas neste aparelho.<br>Plataformas abertas com seu e-mail pré-preenchido.</div>
   </div>
 </div>
 
-<!-- ════ APP ════ -->
+<!-- ══════════════════════════════════════════
+     MODAL — LEITURA DE TURMAS (1º ACESSO)
+══════════════════════════════════════════ -->
+<div class="modal-bg" id="modal-import">
+  <div class="modal-box">
+    <h2>🏫 Importar suas turmas</h2>
+    <p>Para que o ProfeHub carregue <strong>apenas as suas turmas reais</strong>, acesse a Sala do Futuro e copie a lista. Siga os passos:</p>
+
+    <div class="import-step">
+      <div class="snum">1</div>
+      <div class="stxt">
+        <strong>Abrir Sala do Futuro</strong>
+        O botão abaixo vai abrir a plataforma. Faça login com seu Gov.BR ou credenciais SED.
+      </div>
+    </div>
+    <div class="import-step">
+      <div class="snum">2</div>
+      <div class="stxt">
+        <strong>Copiar suas turmas</strong>
+        No menu "Diário de Classe" → veja suas turmas (ex: <em>6ºA — EE Fioravante, Ciências</em>). Copie ou anote.
+      </div>
+    </div>
+    <div class="import-step">
+      <div class="snum">3</div>
+      <div class="stxt">
+        <strong>Cole aqui no campo abaixo</strong>
+        Uma turma por linha. Formato: <code style="font-size:10px;background:rgba(255,255,255,.07);padding:1px 5px;border-radius:4px">7ºB, Ciências, EE Fioravante, Ter/Qui 07h, 30</code><br>
+        <em style="font-size:10px;color:var(--text3)">(Turma, Disciplina, Escola, Horário, Nº alunos)</em>
+      </div>
+    </div>
+
+    <textarea class="import-paste" id="import-paste" placeholder="Ex:
+6ºA, Ciências, EE Fioravante Iervolino, Seg/Qua/Sex 07h, 32
+7ºB, Ciências, EE Fioravante Iervolino, Ter/Qui 07h, 30
+8ºA, Ciências, EE Lydia Kitz Moreira, Seg/Qua 13h, 28"></textarea>
+
+    <div class="modal-actions">
+      <button class="btn-modal-ok" onclick="openSalaFuturo()">🖥️ Abrir Sala do Futuro</button>
+      <button class="btn-modal-skip" onclick="skipImport()">Usar exemplo</button>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <button class="btn-modal-ok" onclick="parseImport()" style="background:linear-gradient(135deg,#14b8a6,#06b6d4)">✅ Salvar turmas coladas</button>
+    </div>
+    <p style="font-size:9px;color:var(--text3);text-align:center;margin-top:10px;line-height:1.6">Você pode atualizar suas turmas a qualquer momento pelo menu do usuário.<br>A Sala do Futuro não compartilha dados automaticamente — é necessária a colagem manual.</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     APP
+══════════════════════════════════════════ -->
 <div id="page-app" class="page">
 
   <header class="hdr">
@@ -321,22 +426,32 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
   </header>
 
   <nav class="npills">
-    <div class="npill active" data-tab="home"    onclick="GT('home',this)">🏠 Início</div>
-    <div class="npill" data-tab="plataformas"    onclick="GT('plataformas',this)">🌐 Plataformas</div>
-    <div class="npill" data-tab="turmas"         onclick="GT('turmas',this)">👥 Turmas</div>
-    <div class="npill" data-tab="agenda"         onclick="GT('agenda',this)">📅 Agenda</div>
-    <div class="npill" data-tab="plano"          onclick="GT('plano',this)">📝 Plano de Aula</div>
+    <div class="npill active" data-tab="home"       onclick="GT('home',this)">🏠 Início</div>
+    <div class="npill"        data-tab="plataformas" onclick="GT('plataformas',this)">🌐 Plataformas</div>
+    <div class="npill"        data-tab="turmas"      onclick="GT('turmas',this)">👥 Turmas</div>
+    <div class="npill"        data-tab="agenda"      onclick="GT('agenda',this)">📅 Agenda</div>
+    <div class="npill"        data-tab="plano"       onclick="GT('plano',this)">📝 Plano de Aula</div>
   </nav>
 
   <main class="main">
 
     <!-- HOME -->
     <div id="tab-home" class="tab active">
+      <div class="sync-bar" id="sync-bar" onclick="showImportModal()">
+        <div class="sync-ico">🔄</div>
+        <div class="sync-txt">
+          <strong>Sincronizar Turmas — Sala do Futuro</strong>
+          <span id="sync-desc">Importe suas turmas reais do sistema</span>
+        </div>
+        <div class="sync-status never" id="sync-status">⚠️ Pendente</div>
+      </div>
+
       <div class="vault-bar" onclick="OS('sheet-vault')">
         <div class="vico">🔐</div>
         <div class="vtxt"><strong>Cofre de Credenciais</strong><span>Salve uma vez · Entre em todas as plataformas</span></div>
         <div class="vstatus off" id="vstatus">🔒 Configurar</div>
       </div>
+
       <div class="welcome">
         <h2>Olá, Prof. <span id="pname">—</span>! 👋</h2>
         <p>Hub central das 15 plataformas da rede estadual.<br>Toque para abrir — seu e-mail é passado automaticamente.</p>
@@ -360,7 +475,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
     <!-- PLATAFORMAS -->
     <div id="tab-plataformas" class="tab">
       <div class="sbar"><span class="sico">🔍</span>
-        <input type="text" placeholder="Buscar plataforma..." oninput="FP(this.value)" id="plat-search">
+        <input type="text" placeholder="Buscar plataforma..." oninput="FP(this.value)">
       </div>
       <div class="pgrid" id="aplats" style="grid-template-columns:repeat(2,1fr)"></div>
     </div>
@@ -392,10 +507,9 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
     <div id="tab-plano" class="tab">
       <div class="pb">
         <h3>📝 Gerador de Plano de Aula</h3>
-        <p>Planos alinhados ao <strong>Guia Priorizado SEDUC-SP</strong> e ao <strong>Repositório CMSP</strong>, com habilidades BNCC e recursos digitais prontos para usar em aula.</p>
+        <p>Alinhado ao <strong>Guia Priorizado SEDUC-SP</strong> e ao <strong>Repositório CMSP</strong>, com habilidades BNCC e recursos digitais prontos.</p>
         <div class="fgrid">
-          <div class="ff">
-            <label>Disciplina</label>
+          <div class="ff"><label>Disciplina</label>
             <select id="pld">
               <option value="ciencias">Ciências</option>
               <option value="matematica">Matemática</option>
@@ -405,34 +519,20 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
               <option value="arte">Arte</option>
               <option value="ef">Ed. Física</option>
               <option value="ingles">Inglês</option>
-            </select>
-          </div>
-          <div class="ff">
-            <label>Turma</label>
-            <select id="plt" oninput="syncTurmaPlano(this.value)">
-              <option value="6A">6º A</option><option value="7B">7º B</option>
-              <option value="8A">8º A</option><option value="8C">8º C</option>
-              <option value="9B">9º B</option><option value="9C">9º C</option>
-            </select>
-          </div>
-          <div class="ff">
-            <label>Bimestre</label>
+            </select></div>
+          <div class="ff"><label>Turma</label><select id="plt"></select></div>
+          <div class="ff"><label>Bimestre</label>
             <select id="plb">
               <option value="1">1º Bimestre</option><option value="2">2º Bimestre</option>
               <option value="3">3º Bimestre</option><option value="4">4º Bimestre</option>
-            </select>
-          </div>
-          <div class="ff">
-            <label>Nº de aulas</label>
+            </select></div>
+          <div class="ff"><label>Nº de aulas</label>
             <select id="pla">
               <option value="2">2 aulas</option><option value="4">4 aulas</option>
               <option value="6">6 aulas</option><option value="8">8 aulas (sequência)</option>
-            </select>
-          </div>
-          <div class="ff full">
-            <label>Tema / Unidade Temática</label>
-            <input type="text" id="plte" placeholder="Ex: Sistema Solar, Fotossíntese, Equações...">
-          </div>
+            </select></div>
+          <div class="ff full"><label>Tema / Unidade Temática</label>
+            <input type="text" id="plte" placeholder="Ex: Sistema Solar, Fotossíntese, Equações..."></div>
         </div>
         <button class="btn-gen" id="bgen" onclick="GP()">✨ Gerar Plano de Aula</button>
       </div>
@@ -451,30 +551,32 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
 
 </div><!-- /app -->
 
-<!-- ════ OVERLAY ════ -->
+<!-- ══════════════════════════════════════════
+     OVERLAY
+══════════════════════════════════════════ -->
 <div class="ov" id="ov" onclick="CS()"></div>
 
-<!-- ════ SHEET: VAULT ════ -->
+<!-- SHEET: VAULT -->
 <div class="sheet" id="sheet-vault">
   <div class="shdl"></div>
   <div class="shtitle">🔐 Cofre de Credenciais</div>
-  <div class="shsub">Salve <strong>uma única vez</strong>. ProfeHub abre cada plataforma com seu e-mail pré-preenchido e, onde suportado, preenche login automaticamente via link seguro.</div>
+  <div class="shsub">Salve <strong>uma única vez</strong>. ProfeHub preenche seu login automaticamente em cada plataforma via link inteligente.</div>
   <div id="vfields"></div>
   <button class="btn-vsave" onclick="SV()">✅ Salvar Credenciais</button>
-  <p style="font-size:9px;color:var(--text3);margin-top:9px;text-align:center;line-height:1.6">🔒 Dados salvos somente neste aparelho (localStorage).<br>Nunca enviados para servidores externos.</p>
+  <p style="font-size:9px;color:var(--text3);margin-top:9px;text-align:center;line-height:1.6">🔒 Dados salvos apenas neste aparelho. Nunca enviados para servidores externos.</p>
 </div>
 
-<!-- ════ SHEET: NOTIFICAÇÕES ════ -->
+<!-- SHEET: NOTIFICAÇÕES -->
 <div class="sheet" id="sheet-notif">
   <div class="shdl"></div>
   <div class="shtitle">🔔 Notificações</div>
   <div class="nitem"><div class="nhd"><div class="ndot"></div><div class="ntitle">ATPC — EFAPE Online</div></div><div class="nbody">Nova formação: "IA na Educação Básica". Prazo: 28/03/2026.</div><div class="ntime">há 2h · EFAPE</div></div>
-  <div class="nitem"><div class="nhd"><div class="ndot"></div><div class="ntitle">Tarefas CMSP</div></div><div class="nbody">3 alunos do 7º B ainda não entregaram a atividade de Ciências.</div><div class="ntime">há 5h · CMSP</div></div>
-  <div class="nitem"><div class="nhd"><div class="ndot"></div><div class="ntitle">Professor Presente</div></div><div class="nbody">Ponto de hoje não registrado. Registre até as 17h.</div><div class="ntime">há 8h · Prof. Presente</div></div>
-  <div class="nitem"><div class="nhd"><div class="ntitle">Atribuição de Aulas</div></div><div class="nbody">Período de atribuição 2026 em andamento na SED.</div><div class="ntime">ontem · SED</div></div>
+  <div class="nitem"><div class="nhd"><div class="ndot"></div><div class="ntitle">Tarefas SP — CMSP</div></div><div class="nbody">3 alunos do 7º B ainda não entregaram a atividade de Ciências.</div><div class="ntime">há 5h · tarefas.cmsp</div></div>
+  <div class="nitem"><div class="nhd"><div class="ndot"></div><div class="ntitle">Professor Presente</div></div><div class="nbody">Ponto de hoje não registrado. Registre via Sala do Futuro até as 17h.</div><div class="ntime">há 8h · Sala do Futuro</div></div>
+  <div class="nitem"><div class="nhd"><div class="ntitle">Atribuição de Aulas 2026</div></div><div class="nbody">Processo de atribuição em andamento. Acesse a SED para consultar seu saldo.</div><div class="ntime">ontem · SED</div></div>
 </div>
 
-<!-- ════ SHEET: USUÁRIO ════ -->
+<!-- SHEET: USUÁRIO -->
 <div class="sheet" id="sheet-user">
   <div class="shdl"></div>
   <div class="uinfo">
@@ -482,225 +584,262 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
     <div><div class="uname" id="suname">Prof. Raul</div><div class="uemail" id="suemail">raul@prof.educacao.sp.gov.br</div></div>
   </div>
   <div class="mitem" onclick="CS();GT('plano')"><span class="mi">📝</span>Gerar Plano de Aula</div>
-  <div class="mitem" onclick="openTurmasCfg()"><span class="mi">🏫</span>Configurar Minhas Turmas</div>
+  <div class="mitem" onclick="CS();showImportModal()"><span class="mi">🔄</span>Sincronizar Turmas (Sala do Futuro)</div>
+  <div class="mitem" onclick="openTurmasCfg()"><span class="mi">🏫</span>Configurar Turmas Manualmente</div>
   <div class="mitem" onclick="OS('sheet-vault')"><span class="mi">🔐</span>Cofre de Credenciais</div>
   <div class="mitem" onclick="CS()"><span class="mi">⚙️</span>Configurações</div>
   <div class="mitem red" onclick="LO()"><span class="mi">🚪</span>Sair</div>
 </div>
 
-<!-- ════ SHEET: DETALHE TURMA ════ -->
+<!-- SHEET: TURMA DETALHE -->
 <div class="sheet" id="sheet-turma">
   <div class="shdl"></div>
   <div class="shtitle" id="stitle">8º A · Ciências</div>
   <div class="shsub"   id="ssub">EE Fioravante · 32 alunos</div>
   <div style="font-size:9px;font-weight:800;color:var(--text3);text-transform:uppercase;letter-spacing:.7px;margin-bottom:7px">Plataformas desta turma</div>
   <div class="tplats" id="stplats"></div>
-  <div style="font-size:9px;font-weight:800;color:var(--text3);text-transform:uppercase;letter-spacing:.7px;margin:13px 0 7px">Alunos</div>
+  <div style="font-size:9px;font-weight:800;color:var(--text3);text-transform:uppercase;letter-spacing:.7px;margin:13px 0 7px">Alunos (prévia)</div>
   <div style="max-height:200px;overflow-y:auto" id="stalunos"></div>
   <button class="btn-gen" style="margin-top:13px;font-size:12px" onclick="CS();GT('plano')">📝 Criar Plano para esta turma</button>
 </div>
 
-<!-- ════ SHEET: CONFIGURAR TURMAS ════ -->
+<!-- SHEET: CONFIGURAR TURMAS -->
 <div class="sheet" id="sheet-turmas-cfg" style="max-height:92vh">
   <div class="shdl"></div>
   <div class="shtitle">🏫 Minhas Turmas</div>
-  <div class="shsub">Configure apenas as turmas que você leciona. Salvo neste aparelho.</div>
+  <div class="shsub">Edite apenas as turmas que você leciona. Salvo neste aparelho.</div>
   <div id="tcfg-list"></div>
   <button class="btn-add-turma" onclick="addTurma()">+ Adicionar turma</button>
   <button class="btn-vsave" onclick="saveTurmas()">✅ Salvar Turmas</button>
 </div>
 
-<!-- NOTA FLUTUANTE (ao abrir plataforma) -->
+<!-- NOTA (popup info antes de abrir plataforma) -->
 <div class="nota-box" id="nota-box">
-  <div class="nota-title"><span id="nota-ico">🔗</span><span id="nota-ttl">Abrindo plataforma...</span></div>
-  <div class="nota-body" id="nota-body">Seu e-mail será pré-preenchido automaticamente.</div>
-  <div style="display:flex;gap:6px">
-    <button class="nota-btn nota-ok" onclick="confirmarAbertura()">Abrir agora ↗</button>
-    <button class="nota-btn nota-link" onclick="fecharNota()">Cancelar</button>
+  <div class="nota-title"><span id="nota-ico">🔗</span><span id="nota-ttl">Plataforma</span></div>
+  <div class="nota-body" id="nota-body">Informações de acesso.</div>
+  <div class="nota-actions">
+    <button class="nota-ok" onclick="confirmarAbertura()">Abrir ↗</button>
+    <button class="nota-cancel" onclick="fecharNota()">Cancelar</button>
   </div>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script>
-/* ════════════════════════════════════════
-   DADOS — PLATAFORMAS (URLs verificadas)
-════════════════════════════════════════ */
+/* ════════════════════════════════════════════════
+   PLATAFORMAS — URLs 100% verificadas (2025-2026)
+════════════════════════════════════════════════ */
 const PL = [
-  {id:'sala-futuro',   name:'Sala do Futuro',   ico:'🖥️', c:'#7c3aed', g:'135deg,#7c3aed,#6d28d9',
-   url:'https://saladofuturo.educacao.sp.gov.br', desc:'Aulas digitais interativas', vc:false,
-   note:'Acesse com sua conta Gov.BR ou credenciais da SED.'},
+  // ── SALA DO FUTURO ──────────────────────────────────────────────────────────
+  {id:'sala-futuro',
+   name:'Sala do Futuro', ico:'🖥️', c:'#7c3aed', g:'135deg,#7c3aed,#6d28d9',
+   url:'https://saladofuturo.educacao.sp.gov.br',
+   desc:'Diário · Frequência · CMSP', vc:false,
+   note:'Acesse com Gov.BR (conta bronze ou superior). Aqui estão: diário de classe, frequência, plataformas pedagógicas e o Professor Presente.'},
 
-  {id:'escola-total',  name:'Escola Total',     ico:'🏫', c:'#0891b2', g:'135deg,#0891b2,#0e7490',
-   url:'https://escolatotal.educacao.sp.gov.br',  desc:'Gestão escolar', vc:false,
-   note:'Integrado à SED. Login com RG e senha da SED.'},
+  // ── ESCOLA TOTAL ────────────────────────────────────────────────────────────
+  {id:'escola-total',
+   name:'Escola Total', ico:'🏫', c:'#0891b2', g:'135deg,#0891b2,#0e7490',
+   url:'https://escolatotal.educacao.sp.gov.br',
+   desc:'Gestão e indicadores', vc:false,
+   note:'Painel de indicadores escolares. Login com RG e senha SED.'},
 
-  {id:'aluna',         name:'Aluná',            ico:'🎯', c:'#dc2626', g:'135deg,#dc2626,#b91c1c',
-   url:'https://aluna.educacao.sp.gov.br/Account/Login', desc:'Acompanhamento de alunos', vc:true,
-   note:'Plataforma de acompanhamento pedagógico. Login com e-mail institucional.'},
+  // ── ALUNÁ ───────────────────────────────────────────────────────────────────
+  {id:'aluna',
+   name:'Aluná', ico:'🎯', c:'#dc2626', g:'135deg,#dc2626,#b91c1c',
+   url:'https://aluna.educacao.sp.gov.br/Account/Login',
+   desc:'Acompanhamento de alunos', vc:true,
+   note:'Plataforma de acompanhamento pedagógico individual. Login com e-mail institucional @prof ou @professor.'},
 
-  {id:'matific',       name:'Matific',          ico:'🔢', c:'#d97706', g:'135deg,#d97706,#b45309',
-   url:'https://www.matific.com/br/pt-br/login/', desc:'Matemática gamificada', vc:true,
-   note:'Login com e-mail institucional ou conta Google/Microsoft.'},
+  // ── MATIFIC ─────────────────────────────────────────────────────────────────
+  {id:'matific',
+   name:'Matific', ico:'🔢', c:'#d97706', g:'135deg,#d97706,#b45309',
+   url:'https://www.matific.com/br/pt-br/login/',
+   desc:'Matemática gamificada', vc:true,
+   note:'Login com e-mail institucional, conta Google ou Microsoft. Credenciais fornecidas pela escola.'},
 
-  {id:'speak',         name:'SPeak (Inglês)',   ico:'🗣️', c:'#059669', g:'135deg,#059669,#047857',
-   url:'https://saladofuturo.educacao.sp.gov.br', desc:'Inglês EF · via CMSP', vc:false,
-   note:'Acesse via Sala do Futuro → selecione sua turma → clique no banner SPeak (EF).'},
+  // ── SPEAK (inglês EF) ───────────────────────────────────────────────────────
+  {id:'speak',
+   name:'SPeak (Inglês)', ico:'🗣️', c:'#059669', g:'135deg,#059669,#047857',
+   url:'https://saladofuturo.educacao.sp.gov.br',
+   desc:'Inglês EF · acesso via Sala do Futuro', vc:false,
+   note:'SPeak é a plataforma EF Education First de inglês. Acesse pela Sala do Futuro → selecione sua turma → clique no banner "SPeak". Login automático pelo CMSP.'},
 
-  {id:'repositorio',   name:'Repositório CMSP', ico:'📂', c:'#2563eb', g:'135deg,#2563eb,#1d4ed8',
-   url:'https://repositorio.educacao.sp.gov.br',  desc:'Materiais didáticos CMSP', vc:false,
-   note:'Acervo aberto. Busque por disciplina, ano e bimestre.'},
+  // ── REPOSITÓRIO CMSP ────────────────────────────────────────────────────────
+  {id:'repositorio',
+   name:'Repositório CMSP', ico:'📂', c:'#2563eb', g:'135deg,#2563eb,#1d4ed8',
+   url:'https://repositorio.educacao.sp.gov.br',
+   desc:'Materiais didáticos CMSP', vc:false,
+   note:'Acervo aberto. Busque aulas digitais, vídeos e sequências por disciplina, ano e bimestre. Não requer login para consulta.'},
 
-  {id:'tarefas-cmsp',  name:'Tarefas CMSP',     ico:'✅', c:'#0047ab', g:'135deg,#0047ab,#003380',
-   url:'https://cmsp.educacao.sp.gov.br',         desc:'Atividades dos alunos', vc:false,
-   note:'Centro de Mídias SP. Acesse com RG e senha da SED para ver suas turmas.'},
+  // ── TAREFAS SP (CMSP) ───────────────────────────────────────────────────────
+  {id:'tarefas-cmsp',
+   name:'Tarefas SP', ico:'✅', c:'#0047ab', g:'135deg,#0047ab,#003380',
+   url:'https://tarefas.cmsp.educacao.sp.gov.br',
+   desc:'Gerenciador de Tarefas CMSP', vc:false,
+   note:'Acesse diretamente em tarefas.cmsp.educacao.sp.gov.br. Clique na aba "Servidor" e use RG + senha SED. Também acessível pela SED: menu Centro de Mídias → Tarefas → Gerenciador.'},
 
-  {id:'sed',           name:'SED',              ico:'📊', c:'#475569', g:'135deg,#475569,#334155',
-   url:'https://sed.educacao.sp.gov.br',          desc:'Sistema Escolar Digital', vc:false,
-   note:'Frequência, notas, atribuição de aulas e gestão escolar. Login com RG + senha.'},
+  // ── SED ─────────────────────────────────────────────────────────────────────
+  {id:'sed',
+   name:'SED', ico:'📊', c:'#475569', g:'135deg,#475569,#334155',
+   url:'https://sed.educacao.sp.gov.br',
+   desc:'Secretaria Escolar Digital', vc:false,
+   note:'Notas, frequência, matrículas, atribuição de aulas. A partir de jul/2025 o acesso é via Gov.BR (conta bronze ou superior).'},
 
-  {id:'atribuicoes',   name:'Atribuições',      ico:'📋', c:'#64748b', g:'135deg,#64748b,#475569',
-   url:'https://sed.educacao.sp.gov.br',          desc:'Atribuição de aulas via SED', vc:false,
-   note:'O processo de atribuição de classes e aulas é feito dentro da SED. Acesse pelo menu Atribuição Inicial.'},
+  // ── ATRIBUIÇÕES ─────────────────────────────────────────────────────────────
+  {id:'atribuicoes',
+   name:'Atribuições', ico:'📋', c:'#64748b', g:'135deg,#64748b,#475569',
+   url:'https://sed.educacao.sp.gov.br',
+   desc:'Atribuição de aulas via SED', vc:false,
+   note:'O processo de atribuição de classes e aulas é feito inteiramente dentro da SED. Após o login acesse: Início → Atribuição Inicial 2026.'},
 
-  {id:'leia',          name:'LEIA SP',          ico:'📖', c:'#92400e', g:'135deg,#92400e,#78350f',
-   url:'https://leia.educacao.sp.gov.br',         desc:'Leitura e escrita', vc:false,
-   note:'Plataforma de fluência leitora. Login com e-mail institucional @prof.'},
+  // ── LEIA SP ─────────────────────────────────────────────────────────────────
+  {id:'leia',
+   name:'LEIA SP', ico:'📖', c:'#92400e', g:'135deg,#92400e,#78350f',
+   url:'https://leia.educacao.sp.gov.br',
+   desc:'Fluência leitora', vc:false,
+   note:'Plataforma de avaliação e fluência leitora. Login com e-mail institucional @prof.educacao.sp.gov.br.'},
 
-  {id:'elefante',      name:'Elefante Letrado', ico:'🐘', c:'#6d28d9', g:'135deg,#6d28d9,#5b21b6',
-   url:'https://elefanteletrado.com.br',          desc:'Alfabetização digital', vc:true,
-   note:'Login com credenciais fornecidas pela escola. Verifique no cofre.'},
+  // ── ELEFANTE LETRADO ────────────────────────────────────────────────────────
+  {id:'elefante',
+   name:'Elefante Letrado', ico:'🐘', c:'#6d28d9', g:'135deg,#6d28d9,#5b21b6',
+   url:'https://elefanteletrado.com.br',
+   desc:'Alfabetização digital', vc:true,
+   note:'Login com credenciais fornecidas pela escola. Verifique seu usuário no cofre de credenciais.'},
 
-  {id:'guia',          name:'Guia Priorizado',  ico:'🗺️', c:'#0f766e', g:'135deg,#0f766e,#0d6360',
-   url:'https://guiapriorizado.educacao.sp.gov.br', desc:'Currículo Paulista SP', vc:false,
-   note:'Acervo aberto. Selecione disciplina, ano e bimestre para baixar o guia.'},
+  // ── GUIA PRIORIZADO ─────────────────────────────────────────────────────────
+  {id:'guia',
+   name:'Guia Priorizado', ico:'🗺️', c:'#0f766e', g:'135deg,#0f766e,#0d6360',
+   url:'https://repositorio.educacao.sp.gov.br',
+   desc:'Currículo Paulista · Repositório', vc:false,
+   note:'O Guia Priorizado e o Escopo-Sequência estão no Repositório CMSP (repositorio.educacao.sp.gov.br). Busque por "Guia Priorizado" + sua disciplina e ano. Não é uma plataforma separada.'},
 
-  {id:'prof-presente', name:'Prof. Presente',   ico:'📍', c:'#be185d', g:'135deg,#be185d,#9d174d',
-   url:'https://professorpresente.educacao.sp.gov.br', desc:'Registro de ponto', vc:false,
-   note:'Registre seu ponto diário. Login com RG e senha da SED.'},
+  // ── PROFESSOR PRESENTE ──────────────────────────────────────────────────────
+  {id:'prof-presente',
+   name:'Prof. Presente', ico:'📍', c:'#be185d', g:'135deg,#be185d,#9d174d',
+   url:'https://saladofuturo.educacao.sp.gov.br',
+   desc:'Registro de ponto · Sala do Futuro', vc:false,
+   note:'Professor Presente está dentro da Sala do Futuro. Acesse saladofuturo.educacao.sp.gov.br → menu lateral → "Professor Presente". Login via Gov.BR.'},
 
-  {id:'efape',         name:'EFAPE / ATPC',     ico:'🎓', c:'#1e40af', g:'135deg,#1e40af,#1e3a8a',
-   url:'https://efape.educacao.sp.gov.br',        desc:'Formação continuada', vc:true,
-   note:'Formações obrigatórias e ATPC online. Login com e-mail @prof ou @professor.'},
+  // ── EFAPE / ATPC ────────────────────────────────────────────────────────────
+  {id:'efape',
+   name:'EFAPE / ATPC', ico:'🎓', c:'#1e40af', g:'135deg,#1e40af,#1e3a8a',
+   url:'https://efape.educacao.sp.gov.br',
+   desc:'Formação continuada', vc:true,
+   note:'Formações obrigatórias, ATPC online e certificados. Login com e-mail @prof.educacao.sp.gov.br ou @professor.educacao.sp.gov.br + senha SED.'},
 
-  {id:'multiplica',    name:'Multiplica',       ico:'✖️', c:'#15803d', g:'135deg,#15803d,#14532d',
-   url:'https://multiplica.educacao.sp.gov.br',   desc:'Formação de professores', vc:false,
-   note:'Plataforma de formação docente. Acesso com e-mail institucional.'},
+  // ── MULTIPLICA SP ───────────────────────────────────────────────────────────
+  {id:'multiplica',
+   name:'Multiplica SP', ico:'✖️', c:'#15803d', g:'135deg,#15803d,#14532d',
+   url:'https://multiplicasp.educacao.sp.gov.br',
+   desc:'Formação entre pares', vc:false,
+   note:'Portal do programa Multiplica SP. As aulas ocorrem via Microsoft Teams com e-mail @professor.educacao.sp.gov.br. Inscrições e certificados pela SED.'},
 ];
 
-/* ════════════════════════════════════════
-   DADOS — TURMAS (carregadas do localStorage)
-════════════════════════════════════════ */
+/* ════════════════════════════════════════════════
+   TURMAS (carregadas do localStorage)
+════════════════════════════════════════════════ */
 const GRADS = [
   '135deg,#6366f1,#8b5cf6','135deg,#f97316,#ef4444','135deg,#14b8a6,#06b6d4',
   '135deg,#8b5cf6,#6366f1','135deg,#10b981,#059669','135deg,#f59e0b,#d97706',
   '135deg,#be185d,#9d174d','135deg,#0891b2,#0e7490','135deg,#7c3aed,#6d28d9',
 ];
-
 const TR_PADRAO = [
-  {id:1, n:'6º A', esc:'EE Fioravante Iervolino', d:'Ciências', al:32, h:'Seg/Qua/Sex · 07h', pl:['sala-futuro','tarefas-cmsp','repositorio','guia','aluna'],    g:GRADS[0]},
-  {id:2, n:'7º B', esc:'EE Fioravante Iervolino', d:'Ciências', al:30, h:'Ter/Qui · 07h',      pl:['sala-futuro','tarefas-cmsp','matific','aluna'],                g:GRADS[1]},
-  {id:3, n:'8º A', esc:'EE Lydia Kitz Moreira',   d:'Ciências', al:28, h:'Seg/Qua · 13h',     pl:['sala-futuro','tarefas-cmsp','leia','guia'],                    g:GRADS[2]},
-  {id:4, n:'8º C', esc:'EE Lydia Kitz Moreira',   d:'Ciências', al:31, h:'Ter/Sex · 13h',     pl:['sala-futuro','tarefas-cmsp','aluna','repositorio'],             g:GRADS[3]},
-  {id:5, n:'9º B', esc:'EE Wanda Mascagni',        d:'Ciências', al:33, h:'Seg/Qua/Sex · 19h', pl:['sala-futuro','tarefas-cmsp','speak','guia'],                   g:GRADS[4]},
-  {id:6, n:'9º C', esc:'EE Wanda Mascagni',        d:'Ciências', al:33, h:'Ter/Qui · 19h',     pl:['tarefas-cmsp','repositorio','elefante','leia'],                g:GRADS[5]},
+  {id:1,n:'6º A',esc:'EE Fioravante Iervolino',d:'Ciências',al:32,h:'Seg/Qua/Sex · 07h',pl:['sala-futuro','tarefas-cmsp','repositorio','guia','aluna'],g:GRADS[0]},
+  {id:2,n:'7º B',esc:'EE Fioravante Iervolino',d:'Ciências',al:30,h:'Ter/Qui · 07h',pl:['sala-futuro','tarefas-cmsp','matific','aluna'],g:GRADS[1]},
+  {id:3,n:'8º A',esc:'EE Lydia Kitz Moreira', d:'Ciências',al:28,h:'Seg/Qua · 13h',pl:['sala-futuro','tarefas-cmsp','leia','guia'],g:GRADS[2]},
+  {id:4,n:'8º C',esc:'EE Lydia Kitz Moreira', d:'Ciências',al:31,h:'Ter/Sex · 13h',pl:['sala-futuro','tarefas-cmsp','aluna','repositorio'],g:GRADS[3]},
+  {id:5,n:'9º B',esc:'EE Wanda Mascagni',     d:'Ciências',al:33,h:'Seg/Qua/Sex · 19h',pl:['sala-futuro','tarefas-cmsp','speak','guia'],g:GRADS[4]},
+  {id:6,n:'9º C',esc:'EE Wanda Mascagni',     d:'Ciências',al:33,h:'Ter/Qui · 19h',pl:['tarefas-cmsp','repositorio','elefante','leia'],g:GRADS[5]},
 ];
-
-let TR = JSON.parse(localStorage.getItem('ph_turmas') || 'null') || TR_PADRAO;
+let TR = JSON.parse(localStorage.getItem('ph_turmas') || 'null') || JSON.parse(JSON.stringify(TR_PADRAO));
 
 const NMS = ['Ana Beatriz Souza','Bruno Henrique Lima','Carla Fernanda Rocha','Daniel Oliveira','Eduarda Costa','Felipe Martins','Gabriela Nunes','Henrique Santos','Isabela Alves','João Pedro Silva','Karina Melo','Lucas Pereira','Mariana Ribeiro','Nathan Correia','Olivia Teixeira','Pedro Augusto Ferreira','Rafaela Borges','Samuel Dias','Tatiane Gomes','Victor Hugo Campos','Wellida Farias','Xiomara Pinto','Yasmin Torres','Zacarias Mendes','Alice Ramos','Bernardo Souza','Cecilia Lima','Diego Carvalho','Elaine Barbosa','Fernando Castro','Giovana Lima','Henrique Barros'];
 
-/* ════════════════════════════════════════
-   DADOS — AGENDA
-════════════════════════════════════════ */
+/* ════════════════════════════════════════════════
+   AGENDA
+════════════════════════════════════════════════ */
 const EVS = [
-  {dia:21, m:2, titulo:'ATPC — EFAPE Online',  desc:'Formação "IA na Educação Básica". Plataforma EFAPE, 18h.',              tag:'EFAPE',       tc:'#1e40af'},
-  {dia:25, m:2, titulo:'Entrega de Planos',    desc:'Prazo Planos Mensais Abril 2026 via SED.',                               tag:'SED',         tc:'#475569'},
-  {dia:28, m:2, titulo:'Conselho de Classe',   desc:'EE Fioravante · Turmas 6º e 7º · Sala professores 17h.',                tag:'Escola',      tc:'#0891b2'},
-  {dia:2,  m:3, titulo:'2º Bimestre',          desc:'Início do 2º Bimestre. Atividades CMSP disponíveis.',                   tag:'CMSP',        tc:'#0047ab'},
-  {dia:7,  m:3, titulo:'Atribuição de Aulas',  desc:'Abertura período de atribuição durante o ano letivo 2026. Acesse a SED.',tag:'Atribuições', tc:'#64748b'},
-  {dia:15, m:3, titulo:'ATPC Presencial',      desc:'Todas as escolas · Tema: Avaliação Formativa. 17h.',                    tag:'EFAPE',       tc:'#1e40af'},
+  {dia:21,m:2,titulo:'ATPC — EFAPE Online',  desc:'Formação "IA na Educação Básica". EFAPE, 18h.',                    tag:'EFAPE',       tc:'#1e40af'},
+  {dia:25,m:2,titulo:'Entrega de Planos',    desc:'Prazo Planos Mensais Abril 2026 via SED.',                          tag:'SED',         tc:'#475569'},
+  {dia:28,m:2,titulo:'Conselho de Classe',   desc:'EE Fioravante · Turmas 6º e 7º · Sala professores 17h.',           tag:'Escola',      tc:'#0891b2'},
+  {dia:2, m:3,titulo:'2º Bimestre',          desc:'Início do 2º Bimestre. Atividades CMSP disponíveis.',              tag:'CMSP',        tc:'#0047ab'},
+  {dia:7, m:3,titulo:'Atribuição de Aulas',  desc:'Atribuição durante o ano em andamento. Consulte na SED.',          tag:'SED',         tc:'#64748b'},
+  {dia:15,m:3,titulo:'ATPC Presencial',      desc:'Todas as escolas · Avaliação Formativa · 17h.',                    tag:'EFAPE',       tc:'#1e40af'},
 ];
 
-/* ════════════════════════════════════════
+/* ════════════════════════════════════════════════
    PLANOS DE AULA
-════════════════════════════════════════ */
+════════════════════════════════════════════════ */
 const PLANOS = {
-  ciencias: {
-    '6': {
-      bim1: {te:'Astronomia e Universo', hb:'EF06CI01 · EF06CI02',
-        obj:'Identificar corpos celestes do Sistema Solar e suas características, compreendendo os movimentos de rotação e translação.',
-        co:'Sistema Solar, planetas, satélites, astros, movimentos de rotação e translação, escalas.',
+  ciencias:{
+    '6':{
+      bim1:{te:'Astronomia e Universo',hb:'EF06CI01 · EF06CI02',
+        obj:'Identificar corpos celestes do Sistema Solar e compreender os movimentos de rotação e translação.',
+        co:'Sistema Solar, planetas, satélites, rotação, translação, escalas comparativas.',
         rs:[{n:'Aula Digital — Sistema Solar (Repositório CMSP)',u:'https://repositorio.educacao.sp.gov.br',p:'📂'},
-            {n:'Guia Priorizado 6º ano — Ciências',u:'https://guiapriorizado.educacao.sp.gov.br',p:'🗺️'},
+            {n:'Guia Priorizado 6º ano — Ciências',u:'https://repositorio.educacao.sp.gov.br',p:'🗺️'},
             {n:'Sala do Futuro — Sequência Astronomia',u:'https://saladofuturo.educacao.sp.gov.br',p:'🖥️'}],
-        sq:[{t:'Engajamento (20 min)',d:'Imagens e vídeo do Sistema Solar via Sala do Futuro. Levantamento de conhecimentos prévios com chuva de ideias.'},
-            {t:'Exploração (30 min)',d:'Atividade digital no Repositório CMSP — sequência "Viagem ao Sistema Solar". Grupos de 3-4 alunos.'},
-            {t:'Aplicação (20 min)',d:'Exercício de escala comparativa entre planetas. Registro no caderno.'},
-            {t:'Avaliação (20 min)',d:'Quiz interativo via Tarefas CMSP. Feedback imediato.'}]},
-      bim2: {te:'Matéria e Energia', hb:'EF06CI03 · EF06CI04',
-        obj:'Classificar materiais por propriedades físicas e identificar transformações de energia no cotidiano.',
-        co:'Estados físicos da matéria, mudanças de estado, energia térmica, calor e temperatura.',
+        sq:[{t:'Engajamento (20 min)',d:'Imagens do Sistema Solar via Sala do Futuro. Levantamento de conhecimentos prévios.'},
+            {t:'Exploração (30 min)',d:'Atividade no Repositório CMSP — sequência "Viagem ao Sistema Solar" em grupos.'},
+            {t:'Aplicação (20 min)',d:'Exercício de escala entre planetas. Registro no caderno.'},
+            {t:'Avaliação (20 min)',d:'Quiz no Tarefas SP (tarefas.cmsp.educacao.sp.gov.br). Feedback imediato.'}]},
+      bim2:{te:'Matéria e Energia',hb:'EF06CI03 · EF06CI04',
+        obj:'Classificar materiais por propriedades físicas e identificar transformações de estado.',
+        co:'Estados físicos, mudanças de estado, energia térmica, calor e temperatura.',
         rs:[{n:'Aula — Matéria e Transformações (CMSP)',u:'https://repositorio.educacao.sp.gov.br',p:'📂'},
-            {n:'Guia Priorizado 6º ano — 2º Bimestre',u:'https://guiapriorizado.educacao.sp.gov.br',p:'🗺️'}],
-        sq:[{t:'Ativação (15 min)',d:'Experimento: gelo derretendo à temperatura ambiente. Observação e registro.'},
-            {t:'Conceituação (25 min)',d:'Apresentação dos estados físicos e mudanças via Sala do Futuro.'},
-            {t:'Prática (30 min)',d:'Atividade Repositório CMSP: identifique mudanças de estado no cotidiano.'},
-            {t:'Síntese (20 min)',d:'Mapa conceitual colaborativo sobre estados da matéria.'}]}
+            {n:'Guia Priorizado 6º — 2º Bimestre',u:'https://repositorio.educacao.sp.gov.br',p:'🗺️'}],
+        sq:[{t:'Ativação (15 min)',d:'Experimento: gelo derretendo. Observação e registro.'},
+            {t:'Conceituação (25 min)',d:'Apresentação via Sala do Futuro: estados físicos e mudanças.'},
+            {t:'Prática (30 min)',d:'Atividade CMSP: identifique mudanças de estado no cotidiano.'},
+            {t:'Síntese (20 min)',d:'Mapa conceitual colaborativo.'}]}
     },
-    '7': {
-      bim1: {te:'Célula: Unidade da Vida', hb:'EF07CI07 · EF07CI08',
-        obj:'Compreender a estrutura e funções das células como unidade fundamental dos seres vivos.',
-        co:'Célula animal e vegetal, organelas celulares, teoria celular, microscopia.',
-        rs:[{n:'Aula — Célula Unidade da Vida (CMSP)',u:'https://repositorio.educacao.sp.gov.br',p:'📂'},
-            {n:'Modelo 3D de Célula — Sala do Futuro',u:'https://saladofuturo.educacao.sp.gov.br',p:'🖥️'},
-            {n:'Guia Priorizado 7º ano',u:'https://guiapriorizado.educacao.sp.gov.br',p:'🗺️'}],
-        sq:[{t:'Sensibilização (15 min)',d:'Vídeo: "O que há dentro de uma célula?" — Sala do Futuro.'},
-            {t:'Investigação (30 min)',d:'Comparação célula animal × vegetal usando modelo 3D interativo.'},
-            {t:'Registro (20 min)',d:'Desenho esquemático das células com identificação das organelas.'},
-            {t:'Avaliação (25 min)',d:'Atividade no Tarefas CMSP sobre funções das organelas.'}]}
-    },
-    '8': {
-      bim1: {te:'Movimentos da Terra', hb:'EF08CI12 · EF08CI13',
-        obj:'Analisar os movimentos da Terra e suas consequências climáticas e para a vida humana.',
-        co:'Rotação, translação, estações do ano, zonas climáticas, fusos horários.',
-        rs:[{n:'Aula Digital — Movimentos da Terra',u:'https://repositorio.educacao.sp.gov.br',p:'📂'},
-            {n:'Simulador — Estações do Ano (Sala do Futuro)',u:'https://saladofuturo.educacao.sp.gov.br',p:'🖥️'},
-            {n:'Guia Priorizado 8º ano',u:'https://guiapriorizado.educacao.sp.gov.br',p:'🗺️'}],
-        sq:[{t:'Problematização (15 min)',d:'Por que temos estações do ano? Levantamento de hipóteses dos alunos.'},
-            {t:'Simulação (25 min)',d:'Uso do simulador de movimentos da Terra em grupos. Registrar observações.'},
-            {t:'Análise (25 min)',d:'Interpretação de gráficos de temperatura por estação no Repositório CMSP.'},
-            {t:'Conclusão (25 min)',d:'Produção de texto explicativo com auxílio da plataforma LEIA SP.'}]}
-    },
-    '9': {
-      bim1: {te:'Reações Químicas no Cotidiano', hb:'EF09CI03 · EF09CI04',
-        obj:'Compreender reações químicas e identificar suas aplicações e implicações no cotidiano.',
-        co:'Reações químicas, reagentes, produtos, lei da conservação da massa, transformações de energia.',
-        rs:[{n:'Aula — Reações Químicas (Repositório CMSP)',u:'https://repositorio.educacao.sp.gov.br',p:'📂'},
-            {n:'Experimento Virtual — Reações (Sala do Futuro)',u:'https://saladofuturo.educacao.sp.gov.br',p:'🖥️'},
-            {n:'Guia Priorizado 9º ano',u:'https://guiapriorizado.educacao.sp.gov.br',p:'🗺️'}],
-        sq:[{t:'Contextualização (20 min)',d:'Vídeo sobre reações no cotidiano: corrosão, combustão, fermentação.'},
-            {t:'Experimentação (30 min)',d:'Simulação de reação ácido-base com indicador natural de repolho roxo.'},
-            {t:'Sistematização (20 min)',d:'Equações balanceadas — atividade dirigida no Repositório CMSP.'},
-            {t:'Produção (20 min)',d:'Vídeo explicativo curto sobre uma reação química do dia a dia (SPeak/CMSP).'}]}
-    }
+    '7':{bim1:{te:'Célula: Unidade da Vida',hb:'EF07CI07 · EF07CI08',
+      obj:'Compreender a estrutura e funções das células como unidade dos seres vivos.',
+      co:'Célula animal e vegetal, organelas, teoria celular, microscopia.',
+      rs:[{n:'Aula — Célula (CMSP)',u:'https://repositorio.educacao.sp.gov.br',p:'📂'},
+          {n:'Modelo 3D — Sala do Futuro',u:'https://saladofuturo.educacao.sp.gov.br',p:'🖥️'},
+          {n:'Guia Priorizado 7º ano',u:'https://repositorio.educacao.sp.gov.br',p:'🗺️'}],
+      sq:[{t:'Sensibilização (15 min)',d:'Vídeo: "O que há dentro de uma célula?" — Sala do Futuro.'},
+          {t:'Investigação (30 min)',d:'Comparação célula animal × vegetal — modelo 3D.'},
+          {t:'Registro (20 min)',d:'Desenho esquemático com organelas identificadas.'},
+          {t:'Avaliação (25 min)',d:'Atividade no Tarefas SP sobre funções das organelas.'}]}},
+    '8':{bim1:{te:'Movimentos da Terra',hb:'EF08CI12 · EF08CI13',
+      obj:'Analisar os movimentos da Terra e suas consequências climáticas.',
+      co:'Rotação, translação, estações do ano, zonas climáticas, fusos.',
+      rs:[{n:'Aula Digital — Movimentos da Terra (CMSP)',u:'https://repositorio.educacao.sp.gov.br',p:'📂'},
+          {n:'Simulador — Estações do Ano',u:'https://saladofuturo.educacao.sp.gov.br',p:'🖥️'},
+          {n:'Guia Priorizado 8º ano',u:'https://repositorio.educacao.sp.gov.br',p:'🗺️'}],
+      sq:[{t:'Problematização (15 min)',d:'Por que temos estações do ano? Hipóteses dos alunos.'},
+          {t:'Simulação (25 min)',d:'Simulador em grupos — registrar observações.'},
+          {t:'Análise (25 min)',d:'Gráficos de temperatura por estação — Repositório CMSP.'},
+          {t:'Conclusão (25 min)',d:'Texto explicativo com suporte da plataforma LEIA SP.'}]}},
+    '9':{bim1:{te:'Reações Químicas no Cotidiano',hb:'EF09CI03 · EF09CI04',
+      obj:'Compreender reações químicas e suas aplicações e implicações no cotidiano.',
+      co:'Reações químicas, reagentes, produtos, conservação da massa, energia.',
+      rs:[{n:'Aula — Reações Químicas (CMSP)',u:'https://repositorio.educacao.sp.gov.br',p:'📂'},
+          {n:'Experimento Virtual (Sala do Futuro)',u:'https://saladofuturo.educacao.sp.gov.br',p:'🖥️'},
+          {n:'Guia Priorizado 9º ano',u:'https://repositorio.educacao.sp.gov.br',p:'🗺️'}],
+      sq:[{t:'Contextualização (20 min)',d:'Vídeo: reações no cotidiano (corrosão, combustão, fermentação).'},
+          {t:'Experimentação (30 min)',d:'Reação ácido-base com indicador de repolho roxo.'},
+          {t:'Sistematização (20 min)',d:'Equações balanceadas — Repositório CMSP.'},
+          {t:'Produção (20 min)',d:'Vídeo curto explicativo (gravar no celular / Teams Multiplica).'}]}}
   }
 };
 
-/* ════════════════════════════════════════
+/* ════════════════════════════════════════════════
    ESTADO
-════════════════════════════════════════ */
+════════════════════════════════════════════════ */
 let CU = null;
 let vault = JSON.parse(localStorage.getItem('ph_v') || '{}');
 let CY = 2026, CM = 2;
 let pendingUrl = null, pendingPlat = null;
 let tcfgRows = [];
-
 const MNS = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 
-/* ════════════════════════════════════════
+/* ════════════════════════════════════════════════
    LOGIN
-════════════════════════════════════════ */
+════════════════════════════════════════════════ */
 function doLogin() {
   const em = document.getElementById('ie').value.trim().toLowerCase();
   const pw = document.getElementById('ip').value;
@@ -722,15 +861,20 @@ function doLogin() {
     document.getElementById('page-login').classList.remove('active');
     document.getElementById('page-app').classList.add('active');
     initApp();
+    // 1º acesso: mostrar modal de importação de turmas
+    const firstTime = !localStorage.getItem('ph_turmas');
+    if (firstTime) {
+      setTimeout(() => showImportModal(), 800);
+    }
     toast('✅ Bem-vindo, Prof. ' + fn + '!');
   }, 1500);
 }
 document.getElementById('ie').addEventListener('keydown', e => { if (e.key==='Enter') document.getElementById('ip').focus(); });
 document.getElementById('ip').addEventListener('keydown', e => { if (e.key==='Enter') doLogin(); });
 
-/* ════════════════════════════════════════
+/* ════════════════════════════════════════════════
    INIT APP
-════════════════════════════════════════ */
+════════════════════════════════════════════════ */
 function initApp() {
   const { email, fn, ini } = CU;
   ['hav','suav'].forEach(id => { document.getElementById(id).textContent = ini; });
@@ -748,23 +892,97 @@ function initApp() {
   renderEvents();
   renderVaultFields();
   updateVaultStatus();
+  updateSyncStatus();
 }
 
-/* ════════════════════════════════════════
+/* ════════════════════════════════════════════════
+   MODAL DE IMPORTAÇÃO DE TURMAS (Sala do Futuro)
+════════════════════════════════════════════════ */
+function showImportModal() {
+  CS();
+  document.getElementById('modal-import').classList.add('show');
+}
+
+function hideImportModal() {
+  document.getElementById('modal-import').classList.remove('show');
+}
+
+function openSalaFuturo() {
+  const em = CU?.email || '';
+  const url = 'https://saladofuturo.educacao.sp.gov.br' + (em ? '?email=' + encodeURIComponent(em) : '');
+  window.open(url, '_blank');
+  toast('🖥️ Sala do Futuro aberta. Copie suas turmas e cole aqui.');
+}
+
+function skipImport() {
+  hideImportModal();
+  toast('ℹ️ Turmas de exemplo carregadas. Edite pelo menu do usuário.');
+}
+
+function parseImport() {
+  const raw = document.getElementById('import-paste').value.trim();
+  if (!raw) { toast('⚠️ Cole suas turmas no campo de texto antes de salvar.'); return; }
+
+  const linhas = raw.split('\n').filter(l => l.trim());
+  if (!linhas.length) { toast('⚠️ Nenhuma linha encontrada.'); return; }
+
+  const novas = linhas.map((linha, i) => {
+    const parts = linha.split(',').map(s => s.trim());
+    const n   = parts[0] || `Turma ${i+1}`;
+    const d   = parts[1] || 'Ciências';
+    const esc = parts[2] || 'EE';
+    const h   = parts[3] || '';
+    const al  = parseInt(parts[4]) || 30;
+    return {
+      id: Date.now() + i,
+      n, d, esc, h, al,
+      pl: ['sala-futuro','tarefas-cmsp','repositorio','guia'],
+      g: GRADS[i % GRADS.length]
+    };
+  });
+
+  TR = novas;
+  localStorage.setItem('ph_turmas', JSON.stringify(TR));
+  localStorage.setItem('ph_sync_date', new Date().toLocaleDateString('pt-BR'));
+  renderStats();
+  renderQuickTurmas();
+  renderAllTurmas();
+  buildPlanoTurmas();
+  updateSyncStatus();
+  hideImportModal();
+  toast(`✅ ${TR.length} turma(s) importada(s) com sucesso!`);
+}
+
+function updateSyncStatus() {
+  const d = localStorage.getItem('ph_sync_date');
+  const el = document.getElementById('sync-status');
+  const desc = document.getElementById('sync-desc');
+  if (d) {
+    el.textContent = '✅ ' + d;
+    el.className = 'sync-status ok';
+    desc.textContent = 'Última sincronização: ' + d;
+  } else {
+    el.textContent = '⚠️ Pendente';
+    el.className = 'sync-status never';
+    desc.textContent = 'Importe suas turmas reais do sistema';
+  }
+}
+
+/* ════════════════════════════════════════════════
    STATS
-════════════════════════════════════════ */
+════════════════════════════════════════════════ */
 function renderStats() {
   document.getElementById('stat-turmas').textContent = TR.length;
   document.getElementById('stat-alunos').textContent = TR.reduce((s,t) => s + (parseInt(t.al)||0), 0);
 }
 
-/* ════════════════════════════════════════
+/* ════════════════════════════════════════════════
    PLATAFORMAS
-════════════════════════════════════════ */
+════════════════════════════════════════════════ */
 function platCard(p, showStatus=true) {
   const cr = vault[p.id];
   const badge = p.vc ? `<div class="pcred ${cr?'ok':'need'}">${cr?'✓':'!'}</div>` : '';
-  return `<div class="pcard" onclick="openPlat('${p.id}')" style="--pc:${p.c}">
+  return `<div class="pcard" onclick="openPlat('${p.id}')">
     ${badge}
     <div class="pico" style="background:linear-gradient(${p.g});box-shadow:0 4px 12px ${p.c}50">${p.ico}</div>
     <div class="pname">${p.name}</div>
@@ -775,12 +993,11 @@ function platCard(p, showStatus=true) {
     </div>
   </div>`;
 }
-
-function renderQuickPlats()  { document.getElementById('qplats').innerHTML  = PL.slice(0,6).map(p => platCard(p)).join(''); }
-function renderAllPlats()    { document.getElementById('aplats').innerHTML  = PL.map(p => platCard(p,false)).join(''); }
+function renderQuickPlats() { document.getElementById('qplats').innerHTML = PL.slice(0,6).map(p=>platCard(p)).join(''); }
+function renderAllPlats()   { document.getElementById('aplats').innerHTML = PL.map(p=>platCard(p,false)).join(''); }
 function FP(q) {
   const f = PL.filter(p => p.name.toLowerCase().includes(q.toLowerCase()) || p.desc.toLowerCase().includes(q.toLowerCase()));
-  document.getElementById('aplats').innerHTML = f.map(p => platCard(p,false)).join('');
+  document.getElementById('aplats').innerHTML = f.map(p=>platCard(p,false)).join('');
 }
 
 function openPlat(id) {
@@ -788,13 +1005,10 @@ function openPlat(id) {
   if (!p) return;
   const em = CU?.email || '';
   let url = p.url;
-  const emailPlats = ['sed','tarefas-cmsp','repositorio','sala-futuro','efape','guia','prof-presente','leia'];
+  const emailPlats = ['sed','tarefas-cmsp','sala-futuro','efape','leia','aluna'];
   if (emailPlats.includes(id)) url += (url.includes('?')?'&':'?') + 'email=' + encodeURIComponent(em);
-
   pendingUrl  = url;
   pendingPlat = p;
-
-  // Mostrar nota informativa antes de abrir
   document.getElementById('nota-ico').textContent  = p.ico;
   document.getElementById('nota-ttl').textContent  = p.name;
   document.getElementById('nota-body').textContent = p.note;
@@ -805,18 +1019,15 @@ function confirmarAbertura() {
   fecharNota();
   if (!pendingUrl) return;
   const cr = vault[pendingPlat?.id];
-  toast(cr ? `🔑 Abrindo ${pendingPlat.name} com credencial salva...` : `🔗 Abrindo ${pendingPlat.name}...`);
+  toast(cr ? `🔑 Abrindo ${pendingPlat.name}...` : `🔗 Abrindo ${pendingPlat.name}...`);
   setTimeout(() => window.open(pendingUrl, '_blank'), 300);
   pendingUrl = null; pendingPlat = null;
 }
+function fecharNota() { document.getElementById('nota-box').classList.remove('show'); }
 
-function fecharNota() {
-  document.getElementById('nota-box').classList.remove('show');
-}
-
-/* ════════════════════════════════════════
+/* ════════════════════════════════════════════════
    TURMAS
-════════════════════════════════════════ */
+════════════════════════════════════════════════ */
 function turmaCard(t) {
   return `<div class="tcard" onclick="openTurma(${t.id})">
     <div class="tbadge" style="background:linear-gradient(${t.g||GRADS[0]})">${t.n}</div>
@@ -832,7 +1043,6 @@ function turmaCard(t) {
     <div class="tarr">›</div>
   </div>`;
 }
-
 function renderQuickTurmas() { document.getElementById('qturmas').innerHTML = TR.slice(0,3).map(turmaCard).join(''); }
 function renderAllTurmas()   { document.getElementById('aturmas').innerHTML = TR.map(turmaCard).join(''); }
 
@@ -842,7 +1052,7 @@ function openTurma(id) {
   document.getElementById('stitle').textContent = `${t.n} · ${t.d}`;
   document.getElementById('ssub').textContent   = `${t.esc} · ${t.al} alunos · ${t.h}`;
   document.getElementById('stplats').innerHTML  = (t.pl||[]).map(pid => {
-    const p = PL.find(x => x.id===pid);
+    const p = PL.find(x=>x.id===pid);
     return p ? `<button class="tpbtn" onclick="openPlat('${p.id}')" style="color:${p.c};border-color:${p.c}44;background:${p.c}14">${p.ico} ${p.name}</button>` : '';
   }).join('');
   document.getElementById('stalunos').innerHTML = NMS.slice(0, Math.min(t.al, NMS.length)).map((n,i) =>
@@ -851,291 +1061,214 @@ function openTurma(id) {
   OS('sheet-turma');
 }
 
-/* Sincroniza select de turmas no plano com TR */
 function buildPlanoTurmas() {
   const sel = document.getElementById('plt');
   sel.innerHTML = TR.map(t => `<option value="${t.id}">${t.n} — ${t.esc}</option>`).join('');
 }
 
-function syncTurmaPlano(val) { /* placeholder for future auto-fill */ }
-
-/* ════════════════════════════════════════
-   CONFIGURAR TURMAS
-════════════════════════════════════════ */
+/* ════════════════════════════════════════════════
+   CONFIGURAR TURMAS (manual)
+════════════════════════════════════════════════ */
 function openTurmasCfg() {
-  tcfgRows = TR.map(t => ({...t, pl: [...(t.pl||[])]}));
+  tcfgRows = TR.map(t => ({...t, pl:[...(t.pl||[])]}));
   renderTCfg();
-  CS(); // fecha outros sheets antes
-  OS('sheet-turmas-cfg');
+  CS(); OS('sheet-turmas-cfg');
 }
-
 function renderTCfg() {
   document.getElementById('tcfg-list').innerHTML = tcfgRows.map((t,i) => `
     <div class="tcfg-row">
       <div class="tcfg-head">
         <div class="tcfg-badge" style="background:linear-gradient(${t.g||GRADS[i%GRADS.length]})">${t.n||'?'}</div>
         <span class="tcfg-label">${t.n||'Nova turma'} · ${t.d||''}</span>
-        <button class="tcfg-del" onclick="delTurma(${i})">✕ Remover</button>
+        <button class="tcfg-del" onclick="delTurma(${i})">✕</button>
       </div>
       <div class="tcfg-fields">
-        <input class="tcfg-input" type="text" placeholder="Turma (ex: 7º B)" value="${t.n||''}" oninput="tcfgRows[${i}].n=this.value;renderTCfg()">
-        <input class="tcfg-input" type="text" placeholder="Disciplina" value="${t.d||''}" oninput="tcfgRows[${i}].d=this.value">
-        <input class="tcfg-input tcfg-full" type="text" placeholder="Nome da escola" value="${t.esc||''}" oninput="tcfgRows[${i}].esc=this.value">
-        <input class="tcfg-input" type="text" placeholder="Horários (ex: Seg/Qua · 07h)" value="${t.h||''}" oninput="tcfgRows[${i}].h=this.value">
-        <input class="tcfg-input" type="number" placeholder="Nº alunos" value="${t.al||30}" min="1" max="50" oninput="tcfgRows[${i}].al=parseInt(this.value)||0">
+        <input class="tcfg-input" placeholder="Turma (ex: 7ºB)" value="${t.n||''}" oninput="tcfgRows[${i}].n=this.value;renderTCfg()">
+        <input class="tcfg-input" placeholder="Disciplina" value="${t.d||''}" oninput="tcfgRows[${i}].d=this.value">
+        <input class="tcfg-input tcfg-full" placeholder="Nome da escola" value="${t.esc||''}" oninput="tcfgRows[${i}].esc=this.value">
+        <input class="tcfg-input" placeholder="Horários" value="${t.h||''}" oninput="tcfgRows[${i}].h=this.value">
+        <input class="tcfg-input" type="number" placeholder="Nº alunos" value="${t.al||30}" oninput="tcfgRows[${i}].al=parseInt(this.value)||0">
       </div>
     </div>`).join('');
 }
-
-function delTurma(i) {
-  if (confirm('Remover ' + (tcfgRows[i]?.n||'turma') + '?')) {
-    tcfgRows.splice(i,1);
-    renderTCfg();
-  }
-}
-
-function addTurma() {
-  tcfgRows.push({id: Date.now(), n:'Nova Turma', d:'Ciências', esc:'EE', h:'', al:30, pl:['sala-futuro','tarefas-cmsp'], g:GRADS[tcfgRows.length % GRADS.length]});
+function delTurma(i)  { tcfgRows.splice(i,1); renderTCfg(); }
+function addTurma()   {
+  tcfgRows.push({id:Date.now(),n:'Nova Turma',d:'Ciências',esc:'EE',h:'',al:30,pl:['sala-futuro','tarefas-cmsp'],g:GRADS[tcfgRows.length%GRADS.length]});
   renderTCfg();
 }
-
 function saveTurmas() {
-  TR = tcfgRows.map((t,i) => ({...t, id: t.id||i+1, g: t.g||GRADS[i%GRADS.length], pl: t.pl||['sala-futuro','tarefas-cmsp']}));
+  TR = tcfgRows.map((t,i)=>({...t,id:t.id||i+1,g:t.g||GRADS[i%GRADS.length],pl:t.pl||['sala-futuro','tarefas-cmsp']}));
   localStorage.setItem('ph_turmas', JSON.stringify(TR));
-  renderStats();
-  renderQuickTurmas();
-  renderAllTurmas();
-  buildPlanoTurmas();
-  CS();
+  renderStats(); renderQuickTurmas(); renderAllTurmas(); buildPlanoTurmas(); CS();
   toast('✅ ' + TR.length + ' turma(s) salva(s)!');
 }
 
-/* ════════════════════════════════════════
+/* ════════════════════════════════════════════════
    CALENDÁRIO
-════════════════════════════════════════ */
+════════════════════════════════════════════════ */
 function renderCal() {
   document.getElementById('calttl').textContent = `${MNS[CM]} ${CY}`;
-  const t = new Date(), fd = new Date(CY,CM,1).getDay(), tot = new Date(CY,CM+1,0).getDate(), pv = new Date(CY,CM,0).getDate();
-  const evDays = EVS.filter(e => e.m===CM).map(e => e.dia);
-  let h = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].map(d => `<div class="cdow">${d}</div>`).join('');
-  for (let i=fd-1; i>=0; i--) h += `<div class="cday other">${pv-i}</div>`;
-  for (let d=1; d<=tot; d++) {
-    const iT = t.getFullYear()===CY && t.getMonth()===CM && t.getDate()===d;
-    const hE = evDays.includes(d);
-    h += `<div class="cday${iT?' today':''}${hE?' hev':''}" onclick="scrollEv(${d})">${d}</div>`;
+  const t=new Date(), fd=new Date(CY,CM,1).getDay(), tot=new Date(CY,CM+1,0).getDate(), pv=new Date(CY,CM,0).getDate();
+  const evDays = EVS.filter(e=>e.m===CM).map(e=>e.dia);
+  let h = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].map(d=>`<div class="cdow">${d}</div>`).join('');
+  for(let i=fd-1;i>=0;i--) h+=`<div class="cday other">${pv-i}</div>`;
+  for(let d=1;d<=tot;d++) {
+    const iT=t.getFullYear()===CY&&t.getMonth()===CM&&t.getDate()===d, hE=evDays.includes(d);
+    h+=`<div class="cday${iT?' today':''}${hE?' hev':''}" onclick="scrollEv(${d})">${d}</div>`;
   }
   document.getElementById('cgrid').innerHTML = h;
 }
-
 function renderEvents() {
-  const ev = EVS.filter(e => e.m===CM);
+  const ev = EVS.filter(e=>e.m===CM);
   document.getElementById('evlist').innerHTML = ev.length
-    ? ev.map(e => `<div class="evcard" id="ev${e.dia}">
+    ? ev.map(e=>`<div class="evcard" id="ev${e.dia}">
         <div class="evdate"><div class="evday">${e.dia}</div><div class="evmon">${MNS[e.m].slice(0,3)}</div></div>
-        <div>
-          <div class="evtitle">${e.titulo}</div>
-          <div class="evdesc">${e.desc}</div>
-          <span class="evtag" style="background:${e.tc}20;color:${e.tc};border:1px solid ${e.tc}40">${e.tag}</span>
-        </div>
+        <div><div class="evtitle">${e.titulo}</div><div class="evdesc">${e.desc}</div>
+        <span class="evtag" style="background:${e.tc}20;color:${e.tc};border:1px solid ${e.tc}40">${e.tag}</span></div>
       </div>`).join('')
     : `<div style="text-align:center;color:var(--text3);padding:28px;font-size:12px">Nenhum evento neste mês</div>`;
 }
-
 function scrollEv(d) { document.getElementById('ev'+d)?.scrollIntoView({behavior:'smooth',block:'nearest'}); }
-function PM() { CM--; if (CM<0) {CM=11; CY--;} renderCal(); renderEvents(); }
-function NM() { CM++; if (CM>11) {CM=0;  CY++;} renderCal(); renderEvents(); }
+function PM() { CM--; if(CM<0){CM=11;CY--;} renderCal(); renderEvents(); }
+function NM() { CM++; if(CM>11){CM=0;CY++;} renderCal(); renderEvents(); }
 
-/* ════════════════════════════════════════
-   COFRE DE CREDENCIAIS
-════════════════════════════════════════ */
-const VP = PL.filter(p => p.vc);
-
+/* ════════════════════════════════════════════════
+   COFRE
+════════════════════════════════════════════════ */
+const VP = PL.filter(p=>p.vc);
 function renderVaultFields() {
   document.getElementById('vfields').innerHTML = VP.map(p => {
-    const sv = vault[p.id] || {};
+    const sv = vault[p.id]||{};
     return `<div class="vrow">
       <div style="width:30px;height:30px;background:linear-gradient(${p.g});border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 3px 8px ${p.c}44;flex-shrink:0">${p.ico}</div>
       <div class="vpname">${p.name}</div>
       <input class="vinp" type="text"     style="width:100px" placeholder="usuário" id="vu_${p.id}" value="${sv.u||''}">
-      <input class="vinp" type="password" style="width:90px"  placeholder="senha"   id="vp_${p.id}" value="${sv.p||''}">
+      <input class="vinp" type="password" style="width:88px"  placeholder="senha"   id="vp_${p.id}" value="${sv.p||''}">
     </div>`;
   }).join('');
 }
-
 function SV() {
-  VP.forEach(p => {
-    const u = document.getElementById('vu_'+p.id)?.value.trim();
-    const pw= document.getElementById('vp_'+p.id)?.value;
-    if (u) vault[p.id] = {u, p: pw};
+  VP.forEach(p=>{
+    const u=document.getElementById('vu_'+p.id)?.value.trim();
+    const pw=document.getElementById('vp_'+p.id)?.value;
+    if(u) vault[p.id]={u,p:pw};
   });
-  localStorage.setItem('ph_v', JSON.stringify(vault));
-  updateVaultStatus();
-  renderQuickPlats();
-  renderAllPlats();
-  CS();
-  toast('🔐 Credenciais salvas no cofre!');
+  localStorage.setItem('ph_v',JSON.stringify(vault));
+  updateVaultStatus(); renderQuickPlats(); renderAllPlats(); CS();
+  toast('🔐 Credenciais salvas!');
 }
-
 function updateVaultStatus() {
-  const n = Object.keys(vault).length;
-  const el = document.getElementById('vstatus');
-  el.textContent  = n>0 ? `✅ ${n} salvas` : '🔒 Configurar';
-  el.className    = 'vstatus ' + (n>0 ? 'on' : 'off');
+  const n=Object.keys(vault).length, el=document.getElementById('vstatus');
+  el.textContent = n>0 ? `✅ ${n} salvas` : '🔒 Configurar';
+  el.className   = 'vstatus '+(n>0?'on':'off');
 }
 
-/* ════════════════════════════════════════
-   GERADOR DE PLANO DE AULA
-════════════════════════════════════════ */
+/* ════════════════════════════════════════════════
+   PLANO DE AULA
+════════════════════════════════════════════════ */
 function GP() {
-  const disc  = document.getElementById('pld').value;
-  const tId   = parseInt(document.getElementById('plt').value);
-  const bim   = document.getElementById('plb').value;
-  const aulas = document.getElementById('pla').value;
-  const tema  = document.getElementById('plte').value.trim();
-
-  if (!tema) { toast('⚠️ Informe o tema!'); document.getElementById('plte').focus(); return; }
-
-  const turmaObj = TR.find(t => t.id===tId) || TR[0];
-  const btn = document.getElementById('bgen');
-  btn.disabled = true;
-  btn.innerHTML = '<div class="gl-dots"><div class="gd"></div><div class="gd"></div><div class="gd"></div></div>';
-
-  document.getElementById('pres').innerHTML = `
-    <div class="po" style="text-align:center;padding:36px">
-      <div class="gl-dots"><div class="gd"></div><div class="gd"></div><div class="gd"></div></div>
-      <p style="margin-top:10px;font-size:11px;color:var(--text2)">Consultando Guia Priorizado e Repositório CMSP...</p>
-    </div>`;
-
-  setTimeout(() => {
-    const ano = turmaObj ? turmaObj.n.replace(/\D/g,'') : '6';
-    const base = PLANOS[disc]?.[ano]?.['bim'+bim];
-    const pl   = base ? {...base, te: tema || base.te} : genPlanoGenerico(disc, turmaObj, bim, aulas, tema);
-    const dn   = document.getElementById('pld').options[document.getElementById('pld').selectedIndex].text;
-    const bn   = document.getElementById('plb').options[document.getElementById('plb').selectedIndex].text;
-    const tn   = turmaObj ? `${turmaObj.n} — ${turmaObj.esc}` : '';
-
-    btn.disabled = false;
-    btn.innerHTML = '✨ Gerar Plano de Aula';
-
-    document.getElementById('pres').innerHTML = `
+  const disc=document.getElementById('pld').value;
+  const tId=parseInt(document.getElementById('plt').value);
+  const bim=document.getElementById('plb').value;
+  const aulas=document.getElementById('pla').value;
+  const tema=document.getElementById('plte').value.trim();
+  if(!tema){toast('⚠️ Informe o tema!');document.getElementById('plte').focus();return;}
+  const turmaObj=TR.find(t=>t.id===tId)||TR[0];
+  const btn=document.getElementById('bgen');
+  btn.disabled=true; btn.innerHTML='<div class="gl-dots"><div class="gd"></div><div class="gd"></div><div class="gd"></div></div>';
+  document.getElementById('pres').innerHTML=`<div class="po" style="text-align:center;padding:36px"><div class="gl-dots"><div class="gd"></div><div class="gd"></div><div class="gd"></div></div><p style="margin-top:10px;font-size:11px;color:var(--text2)">Consultando Guia Priorizado e Repositório CMSP...</p></div>`;
+  setTimeout(()=>{
+    const ano=turmaObj?turmaObj.n.replace(/\D/g,''):'6';
+    const base=PLANOS[disc]?.[ano]?.['bim'+bim];
+    const pl=base?{...base,te:tema||base.te}:genGen(disc,turmaObj,bim,aulas,tema);
+    const dn=document.getElementById('pld').options[document.getElementById('pld').selectedIndex].text;
+    const bn=document.getElementById('plb').options[document.getElementById('plb').selectedIndex].text;
+    const tn=turmaObj?`${turmaObj.n} — ${turmaObj.esc}`:'';
+    btn.disabled=false; btn.innerHTML='✨ Gerar Plano de Aula';
+    document.getElementById('pres').innerHTML=`
     <div class="po">
       <div class="poh">
-        <div>
-          <h3>📝 ${pl.te}</h3>
-          <p>${dn} · ${tn} · ${bn} · ${aulas} aulas</p>
-        </div>
+        <div><h3>📝 ${pl.te}</h3><p>${dn} · ${tn} · ${bn} · ${aulas} aulas</p></div>
         <div class="p-acts">
           <button class="bsm bcopy" onclick="cpPlano()">📋 Copiar</button>
           <button class="bsm bpdf"  onclick="window.print()">🖨️ Imprimir</button>
         </div>
       </div>
       <div class="psec"><div class="pst">Objetivo</div><div class="ptext">${pl.obj}</div></div>
-      <div class="psec"><div class="pst">Habilidades BNCC</div>
-        <div>${pl.hb.split('·').map(h=>`<span class="ptag">${h.trim()}</span>`).join('')}</div>
-      </div>
+      <div class="psec"><div class="pst">Habilidades BNCC</div><div>${pl.hb.split('·').map(h=>`<span class="ptag">${h.trim()}</span>`).join('')}</div></div>
       <div class="psec"><div class="pst">Conteúdo</div><div class="ptext">${pl.co}</div></div>
-      <div class="psec"><div class="pst">Sequência Didática</div>
-        ${pl.sq.map((s,i)=>`<div class="pstep"><div class="psn">${i+1}</div><div class="pstext"><strong>${s.t}</strong><br>${s.d}</div></div>`).join('')}
-      </div>
-      <div class="psec"><div class="pst">Recursos — Repositório CMSP &amp; Guia Priorizado</div>
-        ${pl.rs.map(r=>`<div class="pres" onclick="window.open('${r.u}','_blank')">${r.p} <span style="flex:1;font-weight:800;font-size:11px">${r.n}</span><span class="pl">↗ abrir</span></div>`).join('')}
-      </div>
-      <div class="psec"><div class="pst">Avaliação</div>
-        <div class="ptext">Avaliação formativa contínua ao longo das atividades. Registro de participação e entrega de atividade diagnóstica via <strong>Tarefas CMSP</strong>. Acompanhamento individual da evolução pela plataforma <strong>Aluná</strong>.</div>
-      </div>
+      <div class="psec"><div class="pst">Sequência Didática</div>${pl.sq.map((s,i)=>`<div class="pstep"><div class="psn">${i+1}</div><div class="pstext"><strong>${s.t}</strong><br>${s.d}</div></div>`).join('')}</div>
+      <div class="psec"><div class="pst">Recursos — Repositório CMSP &amp; Guia Priorizado</div>${pl.rs.map(r=>`<div class="pres" onclick="window.open('${r.u}','_blank')">${r.p} <span style="flex:1;font-weight:800;font-size:11px">${r.n}</span><span class="pl">↗</span></div>`).join('')}</div>
+      <div class="psec"><div class="pst">Avaliação</div><div class="ptext">Avaliação formativa contínua. Atividade via <strong>Tarefas SP</strong> (tarefas.cmsp.educacao.sp.gov.br) e acompanhamento individual pela plataforma <strong>Aluná</strong>.</div></div>
     </div>`;
-    toast('✅ Plano gerado com sucesso!');
-  }, 1800);
+    toast('✅ Plano gerado!');
+  },1800);
 }
-
-function genPlanoGenerico(disc, turmaObj, bim, aulas, tema) {
-  const ano = turmaObj ? turmaObj.n.replace(/\D/g,'') : '6';
-  return {
-    te: tema,
-    hb: `EF0${ano}${disc.slice(0,2).toUpperCase()}01 · EF0${ano}${disc.slice(0,2).toUpperCase()}02`,
-    obj: `Compreender os conceitos de "${tema}", relacionando-os ao cotidiano e ao Guia Priorizado SEDUC-SP para o ${ano}º ano.`,
-    co: `Conceitos principais de "${tema}", contextualizações práticas, relações interdisciplinares e aplicações no cotidiano.`,
-    rs: [
-      {n:`Buscar "${tema}" — Repositório CMSP`, u:'https://repositorio.educacao.sp.gov.br', p:'📂'},
-      {n:`Guia Priorizado ${ano}º ano`,          u:'https://guiapriorizado.educacao.sp.gov.br', p:'🗺️'},
-      {n:'Sala do Futuro — Aulas Digitais',       u:'https://saladofuturo.educacao.sp.gov.br', p:'🖥️'},
-    ],
-    sq: [
-      {t:'Engajamento (20 min)',    d:`Problematização sobre "${tema}". Levantamento do conhecimento prévio dos alunos.`},
-      {t:'Exploração (30 min)',     d:'Atividade investigativa com material do Repositório CMSP em grupos.'},
-      {t:'Sistematização (25 min)', d:'Apresentação dos conceitos principais com apoio da Sala do Futuro.'},
-      {t:'Aplicação (15 min)',      d:'Exercício individual. Registro no caderno ou via Tarefas CMSP.'},
-    ],
-  };
+function genGen(disc,turmaObj,bim,aulas,tema){
+  const ano=turmaObj?turmaObj.n.replace(/\D/g,''):'6';
+  return{te:tema,hb:`EF0${ano}${disc.slice(0,2).toUpperCase()}01 · EF0${ano}${disc.slice(0,2).toUpperCase()}02`,
+    obj:`Compreender os conceitos de "${tema}", relacionando-os ao cotidiano e ao Guia Priorizado SEDUC-SP para o ${ano}º ano.`,
+    co:`Conceitos principais de "${tema}", contextualizações práticas e aplicações no dia a dia.`,
+    rs:[{n:`Buscar "${tema}" — Repositório CMSP`,u:'https://repositorio.educacao.sp.gov.br',p:'📂'},
+        {n:`Guia Priorizado ${ano}º ano`,u:'https://repositorio.educacao.sp.gov.br',p:'🗺️'},
+        {n:'Sala do Futuro — Aulas Digitais',u:'https://saladofuturo.educacao.sp.gov.br',p:'🖥️'}],
+    sq:[{t:'Engajamento (20 min)',d:`Problematização sobre "${tema}". Levantamento do conhecimento prévio.`},
+        {t:'Exploração (30 min)',d:'Atividade investigativa com material do Repositório CMSP em grupos.'},
+        {t:'Sistematização (25 min)',d:'Apresentação dos conceitos com apoio da Sala do Futuro.'},
+        {t:'Aplicação (15 min)',d:'Exercício individual. Registro no caderno ou Tarefas SP.'}]};
 }
+function cpPlano(){navigator.clipboard.writeText(document.querySelector('.po')?.innerText||'').then(()=>toast('📋 Copiado!'));}
 
-function cpPlano() {
-  navigator.clipboard.writeText(document.querySelector('.po')?.innerText || '')
-    .then(() => toast('📋 Plano copiado!'));
-}
-
-/* ════════════════════════════════════════
+/* ════════════════════════════════════════════════
    NAVEGAÇÃO
-════════════════════════════════════════ */
-function GT(id, pillEl, bnId) {
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+════════════════════════════════════════════════ */
+function GT(id,pillEl,bnId){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
   document.getElementById('tab-'+id).classList.add('active');
-  document.querySelectorAll('.npill').forEach(p => p.classList.remove('active'));
-  if (pillEl) pillEl.classList.add('active');
-  else document.querySelectorAll('.npill').forEach(p => { if (p.dataset.tab===id) p.classList.add('active'); });
-  document.querySelectorAll('.bni').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.npill').forEach(p=>p.classList.remove('active'));
+  if(pillEl)pillEl.classList.add('active');
+  else document.querySelectorAll('.npill').forEach(p=>{if(p.dataset.tab===id)p.classList.add('active');});
+  document.querySelectorAll('.bni').forEach(b=>b.classList.remove('active'));
   document.getElementById('bn-'+(bnId||id))?.classList.add('active');
-  CS();
-  fecharNota();
+  CS(); fecharNota();
 }
 
-/* ════════════════════════════════════════
+/* ════════════════════════════════════════════════
    SHEETS
-════════════════════════════════════════ */
-function OS(id) {
-  CS(false);
-  document.getElementById(id).classList.add('open');
-  document.getElementById('ov').classList.add('show');
-}
-function CS(hideOv=true) {
-  document.querySelectorAll('.sheet').forEach(s => s.classList.remove('open'));
-  if (hideOv) document.getElementById('ov').classList.remove('show');
-}
+════════════════════════════════════════════════ */
+function OS(id){CS(false);document.getElementById(id).classList.add('open');document.getElementById('ov').classList.add('show');}
+function CS(h=true){document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('open'));if(h)document.getElementById('ov').classList.remove('show');}
 
-/* ════════════════════════════════════════
+/* ════════════════════════════════════════════════
    TOAST
-════════════════════════════════════════ */
-function toast(msg, dur=3000) {
-  const el = document.getElementById('toast');
-  el.textContent = msg;
-  el.classList.add('show');
-  clearTimeout(el._t);
-  el._t = setTimeout(() => el.classList.remove('show'), dur);
+════════════════════════════════════════════════ */
+function toast(msg,dur=3000){
+  const el=document.getElementById('toast');
+  el.textContent=msg; el.classList.add('show');
+  clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('show'),dur);
 }
 
-/* ════════════════════════════════════════
+/* ════════════════════════════════════════════════
    LOGOUT
-════════════════════════════════════════ */
-function LO() {
-  CS();
+════════════════════════════════════════════════ */
+function LO(){
+  CS(); fecharNota();
   document.getElementById('page-app').classList.remove('active');
   document.getElementById('page-login').classList.add('active');
-  document.getElementById('ie').value = '';
-  document.getElementById('ip').value = '';
-  document.getElementById('bl').disabled = false;
-  document.getElementById('blt').style.display = 'block';
-  document.getElementById('bls').style.display = 'none';
-  document.getElementById('err').style.display  = 'none';
-  CU = null;
+  document.getElementById('ie').value='';
+  document.getElementById('ip').value='';
+  document.getElementById('bl').disabled=false;
+  document.getElementById('blt').style.display='block';
+  document.getElementById('bls').style.display='none';
+  document.getElementById('err').style.display='none';
+  CU=null;
   toast('👋 Até logo!');
 }
 
-/* ════════════════════════════════════════
+/* ════════════════════════════════════════════════
    SERVICE WORKER
-════════════════════════════════════════ */
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js').catch(() => {});
-}
+════════════════════════════════════════════════ */
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>
