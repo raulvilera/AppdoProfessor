@@ -1,9 +1,9 @@
 // ProfeHub · Service Worker v1.0
 const CACHE = 'profehub-v1';
 const ASSETS = [
-  '/',
-  '/index.html',
-  '/manifest.json',
+  './',
+  './index.html',
+  './manifest.json',
 ];
 
 self.addEventListener('install', e => {
